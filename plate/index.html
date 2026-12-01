@@ -11,6 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<script src="../theme.js"></script>
 <title>Plate Log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -199,6 +200,7 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
   </div>
   <p class="note">Starting point: maintenance for 192 cm, 91 kg, six lifting days a week. If your weekly average weight moves more than about 0.5 kg in two weeks, nudge calories by 150 to 200.</p>
   <button class="pri" style="width:100%;margin-top:8px" id="saveT">Save targets</button>
+  <label>Colours (shared with Lift Log)</label><div id="themeBox"></div>
   <div class="row"><button class="sec" id="copyBtn">Copy history as CSV</button></div>
 </div></div>
 
@@ -296,7 +298,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 /* --- settings --- */
 function fillT(){$('tK').value=S.t.k;$('tP').value=S.t.p;$('tC').value=S.t.c;$('tF').value=S.t.f;
   $('presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" data-pre="${i}" aria-pressed="${p.k==S.t.k&&p.p==S.t.p&&p.c==S.t.c?'true':'false'}">${p.n} · ${fmt(p.k)}</button>`).join('')}
-$('setBtn').onclick=()=>{fillT();open('setS')};
+$('setBtn').onclick=()=>{fillT();if(window.FitTheme)FitTheme.mount($('themeBox'));open('setS')};
 $('presets').onclick=e=>{const b=e.target.closest('[data-pre]');if(!b)return;const p=PRESETS[b.dataset.pre];$('tK').value=p.k;$('tP').value=p.p;$('tC').value=p.c;$('tF').value=p.f;
   document.querySelectorAll('#presets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b))};
 $('saveT').onclick=()=>{const v=k=>Math.max(1,+$(k).value||0);S.t={k:v('tK'),p:v('tP'),c:v('tC'),f:v('tF')};save();render();close('setS');toast('Targets saved')};

@@ -7,26 +7,26 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Plate Log">
-<meta name="theme-color" content="#141619">
+<meta name="theme-color" content="#f5f7ff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1330" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>Plate Log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: gym floor, direct, no fuss; one person's daily tool
    IDEA: bumper plates; each macro wears its plate colour (red, blue, yellow, green)
    PICTURE: four thick loading bars filling toward today's targets, calories largest
    COLOUR and TYPE: chalk white by day, rubber-floor charcoal by night; Barlow Condensed numbers, Inter text
    LAYOUT: one column, phone first: date, bars, Scan, log, history; sheets slide up */
-:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#141619);--card:light-dark(#ffffff,#1e2125);--ink:light-dark(#16181b,#f1efe9);--mute:light-dark(#62656b,#9a9ea6);--line:light-dark(#e2dfd8,#2c3035);--track:light-dark(#e9e6df,#262a2f);
---kcal:#d7263d;--p:#1f6fd1;--c:#e8a900;--f:#2a9d55}
+:root{color-scheme:light dark;--bg:light-dark(#f5f7ff,#0d1330);--card:light-dark(#ffffff,#161d45);--card2:light-dark(#eef3ff,#1d2759);--ink:light-dark(#18204a,#eef1ff);--mute:light-dark(#69719a,#a5aed8);--line:light-dark(#e4e8f7,#273064);--track:light-dark(#eceffa,#232c5c);--sh:0 6px 24px light-dark(rgba(40,60,140,.08),rgba(0,0,0,.3));
+--kcal:#ff5a5f;--p:#3b82f6;--c:#f59e0b;--f:#16c172;--a1:#ff5a5f;--a2:#ff9f43}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
-.num,h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;letter-spacing:.01em}
+.num,h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:700;letter-spacing:.01em}
 h1{font-size:40px;line-height:1.05;margin:0}h2{font-size:24px;margin:28px 0 10px}
 header{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .dnav{display:flex;align-items:center;gap:4px}
@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .big span{color:var(--mute)}
 .m{padding:12px 0}
 .mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px}
-.mh b{font-weight:600}.mh .v{white-space:nowrap}.mh .v strong{font-family:"Barlow Condensed";font-size:22px}
+.mh b{font-weight:600}.mh .v{white-space:nowrap}.mh .v strong{font-family:Outfit;font-size:22px}
 .bar{position:relative;height:22px;border-radius:8px;background:var(--track);overflow:hidden;margin-top:6px}
 .bar.lg{height:34px}
 .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--col) 78%,#fff),var(--col) 55%,color-mix(in srgb,var(--col) 80%,#000));transition:width .7s cubic-bezier(.2,.8,.2,1)}
@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .log li{display:flex;gap:10px;align-items:center;padding:10px 6px 10px 14px;border-top:1px solid var(--line)}
 .log li:first-child{border-top:0}
 .log .nm{flex:1}.log .nm div{font-weight:500;overflow-wrap:anywhere}.log .nm small{color:var(--mute);font-size:13px}
-.log .k{font-family:"Barlow Condensed";font-size:20px;white-space:nowrap}
+.log .k{font-family:Outfit;font-size:20px;white-space:nowrap}
 .empty{padding:20px 14px;color:var(--mute);text-align:center}
 .hist{display:grid;gap:6px}
 .hr{display:grid;grid-template-columns:76px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px;padding:6px 0;text-align:left;min-height:auto}
@@ -100,6 +100,19 @@ a{color:var(--p)}
 .cheer.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.cheer .num{font-size:34px;display:block;line-height:1.1}
 @media (prefers-reduced-motion:reduce){.flame.lit{animation:none}}
 .foot{font-size:13px;color:var(--mute);margin-top:24px}
+
+/* fresh theme */
+body{background:radial-gradient(900px 420px at 0% -10%,color-mix(in srgb,var(--a2) 20%,transparent),transparent 70%),radial-gradient(800px 420px at 100% 0%,color-mix(in srgb,var(--a1) 18%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+.hero,.card,.log,.streak,.prev,.sec,.chip,.tpl{box-shadow:var(--sh);border-color:var(--line)}
+.hero,.streak{background:linear-gradient(160deg,var(--card),var(--card2))}
+.pri{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 8px 22px color-mix(in srgb,var(--a1) 38%,transparent)}
+.pri:disabled{box-shadow:none}
+.fill{background:linear-gradient(90deg,var(--col),var(--col2,var(--col)))!important}
+.bar::after{background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),light-dark(rgba(255,255,255,.75),rgba(13,19,48,.6)) calc(10% - 2px) 10%)!important}
+.over .fill{box-shadow:inset -6px 0 0 #fff}
+.toast,.cheer{background:linear-gradient(135deg,#232c66,#4a3fd0);color:#fff}.toast button{color:#fff}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 </head>
 <body>
@@ -143,6 +156,7 @@ a{color:var(--p)}
 <div class="sheet" id="scanS" role="dialog" aria-modal="true" aria-labelledby="scanH"><div class="pane">
   <div class="ph"><h2 id="scanH">Scan barcode</h2><button class="ib" data-close aria-label="Close">✕</button></div>
   <div class="scanbox" id="scanBox"><video id="vid" playsinline muted></video></div>
+  <p class="note" id="scanErr" style="color:var(--kcal)"></p>
   <p class="note" id="scanNote">Take a photo of the barcode, close and sharp.</p>
   <button class="pri" style="width:100%" id="snapBtn">Open camera</button>
   <input type="file" accept="image/*" capture="environment" id="snapIn" hidden>
@@ -192,7 +206,7 @@ a{color:var(--p)}
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="cheer" id="cheer" role="status"><span class="num" id="chT"></span><span id="chS"></span></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script src="vendor/barcode-detector.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -200,7 +214,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const r1=n=>Math.round((+n||0)*10)/10, fmt=n=>Math.round(+n||0).toLocaleString();
 const dkey=d=>{const z=new Date(d);return z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0')+'-'+String(z.getDate()).padStart(2,'0')};
 const PRESETS=[{n:'Maintain',k:3000,p:180,c:375,f:40},{n:'Cut',k:2500,p:190,c:290,f:35},{n:'Lean bulk',k:3300,p:180,c:440,f:42}];
-const M=[{id:'k',n:'Calories',u:'kcal',col:'var(--kcal)'},{id:'p',n:'Protein',u:'g',col:'var(--p)'},{id:'c',n:'Carbs',u:'g',col:'var(--c)'},{id:'f',n:'Fiber',u:'g',col:'var(--f)'}];
+const M=[{id:'k',n:'Calories',u:'kcal',col:'var(--kcal)',col2:'#ff9f43'},{id:'p',n:'Protein',u:'g',col:'var(--p)',col2:'#22d3ee'},{id:'c',n:'Carbs',u:'g',col:'var(--c)',col2:'#fde047'},{id:'f',n:'Fiber',u:'g',col:'var(--f)',col2:'#a3e635'}];
 let S={v:1,u:0,t:{k:3000,p:180,c:375,f:40},days:{},prod:{}};
 let view=dkey(Date.now());
 try{const j=JSON.parse(localStorage.getItem('platelog')||'null');if(j&&j.t)S=Object.assign(S,j)}catch(e){}
@@ -230,14 +244,14 @@ function render(){
   const left=t.k-T.k;$('kLeft').textContent=fmt(Math.abs(left));$('kLeftLbl').textContent=left>=0?'kcal left of '+fmt(t.k):'kcal over '+fmt(t.k);
   $('meters').innerHTML=M.map((m,i)=>{const v=T[m.id],g=t[m.id]||1,pc=Math.min(100,v/g*100),rem=g-v;
     return `<div class="m"><div class="mh"><b>${m.n}</b><span class="v"><strong>${fmt(v)}</strong> / ${fmt(g)} ${m.u}</span></div>
-    <div class="bar ${i?'':'lg'} ${v>g?'over':''}" role="progressbar" aria-label="${m.n}" aria-valuenow="${Math.round(pc)}" aria-valuemin="0" aria-valuemax="100" style="--col:${m.col}"><div class="fill" data-w="${pc}"></div></div>
+    <div class="bar ${i?'':'lg'} ${v>g?'over':''}" role="progressbar" aria-label="${m.n}" aria-valuenow="${Math.round(pc)}" aria-valuemin="0" aria-valuemax="100" style="--col:${m.col};--col2:${m.col2}"><div class="fill" data-w="${pc}"></div></div>
     <div class="left">${rem>=0?fmt(rem)+' '+m.u+' to go':fmt(-rem)+' '+m.u+' over'} · ${Math.round(v/g*100)}%</div></div>`}).join('');
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
   $('log').innerHTML=list.length?list.map((e,i)=>`<li><div class="nm"><div>${esc(e.n)}</div><small>${esc(e.a)} · P ${r1(e.p)} · C ${r1(e.c)} · F ${r1(e.f)}</small></div><span class="k">${fmt(e.k)} kcal</span><button class="del" data-del="${i}" aria-label="Remove ${esc(e.n)}">✕</button></li>`).reverse().join('')
     :`<li class="empty">Nothing logged ${view===today?'yet today':'this day'}. Scan a barcode or add food manually.</li>`;
   renderRewards();
   const rows=[];for(let i=0;i<14;i++){const k=dkey(Date.now()-i*864e5),L=S.days[k]||[];const x=tot(L);rows.push({k,x,n:L.length})}
-  $('hist').innerHTML=rows.map(r=>{const d=new Date(r.k+'T12:00');return `<button class="hr" data-day="${r.k}"><span>${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric'})}</span><div class="bar ${r.x.k>t.k?'over':''}" style="--col:var(--kcal)"><div class="fill" data-w="${Math.min(100,r.x.k/t.k*100)}"></div></div><span>${r.n?fmt(r.x.k)+' · P '+fmt(r.x.p):'–'}</span></button>`}).join('');
+  $('hist').innerHTML=rows.map(r=>{const d=new Date(r.k+'T12:00');return `<button class="hr" data-day="${r.k}"><span>${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric'})}</span><div class="bar ${r.x.k>t.k?'over':''}" style="--col:var(--kcal);--col2:#ff9f43"><div class="fill" data-w="${Math.min(100,r.x.k/t.k*100)}"></div></div><span>${r.n?fmt(r.x.k)+' · P '+fmt(r.x.p):'–'}</span></button>`}).join('');
 }
 /* --- rewards --- */
 const hitOf=(L,t)=>{const x=tot(L||[]);return{p:x.p>=t.p,k:x.k>=t.k*.9&&x.k<=t.k*1.1,c:x.c>=t.c*.9,f:x.f>=t.f,x}};
@@ -334,37 +348,39 @@ $('labelIn').onchange=async()=>{const f=$('labelIn').files[0];$('labelIn').value
   catch(e){toast(e&&e.code==='rate_limited'?'Too many reads, try again in a minute':'Could not read the label. Type the numbers instead')}
   b.disabled=false;b.textContent='Read values from a photo of the label'};
 
-/* --- barcode --- */
-let stream=null,raf=null,zr=null;
-const hasBD='BarcodeDetector' in window;
-const FMT=['ean_13','ean_8','upc_a','upc_e','code_128'];
-function zxReader(){if(!window.ZXing)return null;const h=new Map();h.set(ZXing.DecodeHintType.TRY_HARDER,true);
-  h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.EAN_8,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.CODE_128]);return new ZXing.BrowserMultiFormatReader(h)}
-function stopCam(){cancelAnimationFrame(raf);if(zr)try{zr.reset()}catch(e){}zr=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('scanBox').classList.remove('live')}
-async function startLive(){/* live camera works only where the page is allowed to use it; photo mode covers everywhere else */
-  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;
-    const v=$('vid');
-    if(hasBD){stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=stream;await v.play();$('scanBox').classList.add('live');
-      const det=new BarcodeDetector({formats:FMT});const loop=async()=>{if(!stream)return;try{const r=await det.detect(v);if(r[0]){found(r[0].rawValue);return}}catch(e){}raf=requestAnimationFrame(loop)};loop();return true}
-    zr=zxReader();if(!zr)return false;$('scanBox').classList.add('live');
-    await zr.decodeFromConstraints({video:{facingMode:'environment'}},v,(res)=>{if(res&&zr){found(res.getText())}});return true}
-  catch(e){stopCam();return false}}
-function liveAllowed(){try{if(localStorage.getItem('platelog-nolive'))return false}catch(e){}
-  try{const pp=document.permissionsPolicy||document.featurePolicy;if(pp&&pp.allowsFeature&&!pp.allowsFeature('camera'))return false}catch(e){}
-  return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)}
-$('scanBtn').onclick=async()=>{$('codeIn').value='';open('scanS');$('snapBtn').textContent='Open camera again';
-  /* where a live viewfinder is blocked, open the phone camera straight from this tap */
-  if(!liveAllowed()){$('scanNote').textContent='Camera opening… snap the barcode close and sharp.';$('snapIn').click();return}
-  $('scanNote').textContent='Starting camera…';
+/* --- barcode: ZXing-C++ (WebAssembly) works the same on iPhone and Android --- */
+let stream=null,scanT=null,BD=null,busy=false;
+const FMT=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf'];
+function detector(){if(BD)return BD;const api=window.BarcodeDetectionAPI;if(!api)return null;
+  try{api.prepareZXingModule({overrides:{locateFile:(p,pre)=>p.endsWith('.wasm')?new URL('vendor/'+p,location.href).href:pre+p},fireImmediately:true})}catch(e){}
+  BD=new api.BarcodeDetector({formats:FMT});return BD}
+setTimeout(()=>{try{detector()}catch(e){}},1500);/* warm up the reader */
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+function stopCam(){clearTimeout(scanT);scanT=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('scanBox').classList.remove('live')}
+async function scanFrame(){const v=$('vid');if(!stream)return;
+  if(!busy&&v.videoWidth){busy=true;try{
+    const w=v.videoWidth,h=v.videoHeight,cw=Math.round(w*.9),ch=Math.round(h*.6),sc=Math.min(1,1280/cw);
+    cv.width=Math.round(cw*sc);cv.height=Math.round(ch*sc);cx.drawImage(v,(w-cw)/2,(h-ch)/2,cw,ch,0,0,cv.width,cv.height);
+    const r=await detector().detect(cx.getImageData(0,0,cv.width,cv.height));
+    if(r&&r[0]&&stream){busy=false;found(r[0].rawValue);return}}catch(e){}busy=false}
+  scanT=setTimeout(scanFrame,120)}
+async function startLive(){
+  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!detector())return false;
+    const v=$('vid');v.setAttribute('playsinline','');v.muted=true;
+    stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+    const tr=stream.getVideoTracks()[0];try{await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+    v.srcObject=stream;await v.play();$('scanBox').classList.add('live');scanFrame();return true}
+  catch(e){stopCam();$('scanErr').textContent=e&&e.name==='NotAllowedError'?'Camera permission was blocked. In iPhone Settings › Safari › Camera, choose Allow, then try again. Photo mode below still works.':'';return false}}
+$('scanBtn').onclick=async()=>{$('codeIn').value='';$('scanErr').textContent='';open('scanS');$('scanNote').textContent='Starting camera…';$('snapBtn').textContent='Take a photo instead';
   const ok=await startLive();
-  if(!ok){try{localStorage.setItem('platelog-nolive','1')}catch(e){}$('scanNote').textContent='Tap below to open your camera and snap the barcode. Next time Scan opens it straight away.';$('snapBtn').textContent='Open camera';return}
-  $('scanNote').textContent='Point at the barcode. It reads by itself.';$('snapBtn').textContent='Use a photo instead'};
-$('snapBtn').onclick=()=>$('snapIn').click();
+  $('scanNote').textContent=ok?'Hold the barcode inside the frame, about 15 cm away. It reads by itself.':'Tap below to snap a photo of the barcode, close and sharp.';
+  if(!ok)$('snapBtn').textContent='Open camera'};
+$('snapBtn').onclick=()=>{stopCam();$('snapIn').click()};
+async function bitmapOf(file,max){const bm=await createImageBitmap(file);const sc=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const g=c.getContext('2d');g.drawImage(bm,0,0,c.width,c.height);return g.getImageData(0,0,c.width,c.height)}
 $('snapIn').onchange=async()=>{const f=$('snapIn').files[0];$('snapIn').value='';if(!f)return;$('scanNote').textContent='Reading barcode…';
-  let code=null;
-  try{if(hasBD){const det=new BarcodeDetector({formats:FMT});const r=await det.detect(await createImageBitmap(f));if(r[0])code=r[0].rawValue}}catch(e){}
-  if(!code){const rd=zxReader();if(rd){const url=URL.createObjectURL(await shrink(f));try{code=(await rd.decodeFromImageUrl(url)).getText()}catch(e){}URL.revokeObjectURL(url)}}
-  if(code)found(code);else $('scanNote').textContent='No barcode found in that photo. Try again closer, with good light, or type the number.'};
+  let code=null;const d=detector();
+  if(d){for(const m of [1600,2400,1000]){try{const r=await d.detect(await bitmapOf(f,m));if(r[0]){code=r[0].rawValue;break}}catch(e){}}}
+  if(code)found(code);else $('scanNote').textContent='No barcode found in that photo. Try closer, with good light, holding the phone flat to the barcode, or type the number.'};
 $('codeGo').onclick=()=>{const c=$('codeIn').value.replace(/\D/g,'');if(c.length>=6)found(c);else $('codeIn').focus()};
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('codeGo').click()});
 async function offLookup(code){/* public database; blocked inside some viewers, so it fails quietly */
@@ -374,7 +390,7 @@ async function offLookup(code){/* public database; blocked inside some viewers, 
     const kc=n['energy-kcal_100g']??(n['energy_100g']!=null?n['energy_100g']/4.184:null);if(kc==null)return null;
     const liquid=/ml|cl|\bl\b/i.test(p.quantity||'');
     return {code,n:[p.brands&&p.brands.split(',')[0],p.product_name].filter(Boolean).join(' ').slice(0,80)||'Product '+code,b:liquid?'100ml':'100g',k:+kc,p:+(n.proteins_100g||0),c:+(n.carbohydrates_100g||0),f:+(n.fiber_100g||0)}}catch(e){return null}}
-async function found(code){if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}stopCam();
+async function found(code){if(found.lock)return;found.lock=1;setTimeout(()=>found.lock=0,1500);if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}stopCam();
   const saved=S.prod[code];if(saved){close('scanS');openFood(Object.assign({},saved,{la:'',lu:unitFor(saved.b)}),'You have logged this before. Enter how much you had.');return}
   $('scanNote').textContent='Found '+code+'. Looking it up…';
   const p=await offLookup(code);close('scanS');

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="4">
-<script>(function(){var V='4';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{if(sessionStorage.getItem('fit-upd')===m[1])return;sessionStorage.setItem('fit-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
+<meta name="app-version" content="5">
+<script>(function(){var V='5';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{if(sessionStorage.getItem('fit-upd')===m[1])return;sessionStorage.setItem('fit-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script src="../theme.js?v=4"></script>
+<script src="../theme.js?v=5"></script>
 <title>Plate Log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -117,6 +117,13 @@ body{background:radial-gradient(900px 420px at 0% -10%,color-mix(in srgb,var(--a
 .toast,.cheer{background:linear-gradient(135deg,#232c66,#4a3fd0);color:#fff}.toast button{color:#fff}
 .chip[aria-pressed=true]{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
 h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wdue{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:0 0 14px;padding:12px 14px;border-radius:16px;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 8px 22px color-mix(in srgb,var(--a1) 35%,transparent)}
+.wdue[hidden]{display:none}.wdue .wdi{font-size:28px}.wdue b{display:block}.wdue small{display:block;font-size:13px;opacity:.9}
+.wcard{padding-top:14px}.wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.wtop .num{font-size:44px;line-height:1}.wtop small{display:block;color:var(--mute);font-size:13px}
+.wst{font-size:13px;font-weight:600;padding:6px 10px;border-radius:20px;background:color-mix(in srgb,var(--sc) 16%,transparent);color:var(--sc);white-space:nowrap}
+.fat{margin-top:6px}.fatm{position:relative;display:flex;height:14px;border-radius:8px;overflow:visible;margin-top:8px;gap:2px}.fatm span{border-radius:6px;opacity:.85}
+.fatm i{position:absolute;top:-6px;width:6px;height:26px;margin-left:-3px;border-radius:4px;background:var(--ink);box-shadow:0 0 0 3px var(--card)}
+.fatl{display:flex;gap:2px;font-size:11px;color:var(--mute);margin-top:4px}.fatl span{text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -130,6 +137,7 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
     </div>
   </header>
   <p class="sub" id="dSub"></p>
+  <button class="wdue" id="wdue" data-logw hidden><span class="wdi">⚖</span><span><b></b><small></small></span></button>
 
   <section class="hero" aria-label="Today's totals">
     <div class="big"><span class="num" id="kLeft">0</span><span id="kLeftLbl">kcal left</span></div>
@@ -142,6 +150,9 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
     <div class="week" id="week"></div>
     <div class="badges" id="badges"></div>
   </section>
+
+  <h2>Body weight</h2>
+  <section class="hero wcard"><div id="wbox"></div><button class="pri" style="width:100%;margin:12px 0 8px" data-logw>Log weight</button></section>
 
   <h2>Logged</h2>
   <ul class="log" id="log"></ul>
@@ -203,15 +214,24 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
   </div>
   <p class="note">Starting point: maintenance for 192 cm, 91 kg, six lifting days a week. If your weekly average weight moves more than about 0.5 kg in two weeks, nudge calories by 150 to 200.</p>
   <button class="pri" style="width:100%;margin-top:8px" id="saveT">Save targets</button>
+  <div class="g2"><div><label for="hIn">Height cm</label><input id="hIn" type="number" inputmode="numeric" min="120" max="230"></div><div><label for="ageIn">Age</label><input id="ageIn" type="number" inputmode="numeric" min="14" max="90"></div></div>
+  <p class="note">Used only for the fat-level estimate.</p>
   <label>Colours (shared with Lift Log)</label><div id="themeBox"></div>
   <div class="row"><button class="sec" id="copyBtn">Copy history as CSV</button></div>
 </div></div>
 
+<div class="sheet" id="wS" role="dialog" aria-modal="true" aria-labelledby="wH"><div class="pane">
+  <div class="ph"><h2 id="wH">Log weight</h2><button class="ib" data-close aria-label="Close">✕</button></div>
+  <div class="g2"><div><label for="wKg">Weight kg</label><input id="wKg" type="number" inputmode="decimal" step="0.1" min="30"></div><div><label for="wDate">Date</label><input id="wDate" type="date"></div></div>
+  <label for="wBf">Body fat % (optional, from a scale or scan)</label><input id="wBf" type="number" inputmode="decimal" step="0.1" min="3" max="60" placeholder="Leave empty to estimate">
+  <button class="pri" style="width:100%;margin-top:14px" id="wSave">Save weigh-in</button>
+  <h2 style="font-size:20px">Recent weigh-ins</h2><ul class="log" id="wList"></ul>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="cheer" id="cheer" role="status"><span class="num" id="chT"></span><span id="chS"></span></div>
 
-<script src="vendor/barcode-detector.js?v=4"></script>
+<script src="vendor/barcode-detector.js?v=5"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -254,7 +274,7 @@ function render(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
   $('log').innerHTML=list.length?list.map((e,i)=>`<li><div class="nm"><div>${esc(e.n)}</div><small>${esc(e.a)} · P ${r1(e.p)} · C ${r1(e.c)} · F ${r1(e.f)}</small></div><span class="k">${fmt(e.k)} kcal</span><button class="del" data-del="${i}" aria-label="Remove ${esc(e.n)}">✕</button></li>`).reverse().join('')
     :`<li class="empty">Nothing logged ${view===today?'yet today':'this day'}. Scan a barcode or add food manually.</li>`;
-  renderRewards();
+  renderRewards();renderWeight();
   const rows=[];for(let i=0;i<14;i++){const k=dkey(Date.now()-i*864e5),L=S.days[k]||[];const x=tot(L);rows.push({k,x,n:L.length})}
   $('hist').innerHTML=rows.map(r=>{const d=new Date(r.k+'T12:00');return `<button class="hr" data-day="${r.k}"><span>${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric'})}</span><div class="bar ${r.x.k>t.k?'over':''}" style="--col:var(--kcal);--col2:#ff9f43"><div class="fill" data-w="${Math.min(100,r.x.k/t.k*100)}"></div></div><span>${r.n?fmt(r.x.k)+' · P '+fmt(r.x.p):'–'}</span></button>`}).join('');
 }
@@ -299,12 +319,12 @@ document.querySelectorAll('.sheet').forEach(s=>{s.addEventListener('click',e=>{i
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet.on').forEach(s=>close(s.id))});
 
 /* --- settings --- */
-function fillT(){$('tK').value=S.t.k;$('tP').value=S.t.p;$('tC').value=S.t.c;$('tF').value=S.t.f;
+function fillT(){$('hIn').value=S.h||192;$('ageIn').value=S.age||30;$('tK').value=S.t.k;$('tP').value=S.t.p;$('tC').value=S.t.c;$('tF').value=S.t.f;
   $('presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" data-pre="${i}" aria-pressed="${p.k==S.t.k&&p.p==S.t.p&&p.c==S.t.c?'true':'false'}">${p.n} · ${fmt(p.k)}</button>`).join('')}
 $('setBtn').onclick=()=>{fillT();if(window.FitTheme)FitTheme.mount($('themeBox'));open('setS')};
 $('presets').onclick=e=>{const b=e.target.closest('[data-pre]');if(!b)return;const p=PRESETS[b.dataset.pre];$('tK').value=p.k;$('tP').value=p.p;$('tC').value=p.c;$('tF').value=p.f;
   document.querySelectorAll('#presets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b))};
-$('saveT').onclick=()=>{const v=k=>Math.max(1,+$(k).value||0);S.t={k:v('tK'),p:v('tP'),c:v('tC'),f:v('tF')};save();render();close('setS');toast('Targets saved')};
+$('saveT').onclick=()=>{S.h=Math.min(230,Math.max(120,+$('hIn').value||192));S.age=Math.min(90,Math.max(14,+$('ageIn').value||30));const v=k=>Math.max(1,+$(k).value||0);S.t={k:v('tK'),p:v('tP'),c:v('tC'),f:v('tF')};save();render();close('setS');toast('Targets saved')};
 $('copyBtn').onclick=async()=>{const lines=['date,food,amount,kcal,protein_g,carbs_g,fiber_g'];Object.keys(S.days).sort().forEach(d=>S.days[d].forEach(e=>lines.push([d,'"'+String(e.n).replace(/"/g,'""')+'"','"'+e.a+'"',r1(e.k),r1(e.p),r1(e.c),r1(e.f)].join(','))));
   try{await navigator.clipboard.writeText(lines.join('\n'));toast('History copied')}catch(e){toast('Copy was blocked here')}};
 
@@ -401,6 +421,47 @@ async function found(code){if(found.lock)return;found.lock=1;setTimeout(()=>foun
   const p=await offLookup(code);close('scanS');
   if(p)openFood(p,'Found in Open Food Facts. Check the numbers, then enter how much you had.');
   else openFood({code},sample?'Not in Open Food Facts yet. Snap the nutrition label and the app fills the numbers, or type them. It remembers this barcode next time.':'Not in Open Food Facts yet. Type the numbers from the label once. The app remembers this barcode next time.')}
+
+/* --- body weight: weekly weigh-ins, trend and fat-level estimate --- */
+const FATS=[{n:'Shredded',to:10,c:'#06b6d4'},{n:'Lean',to:15,c:'#16c172'},{n:'Fit',to:20,c:'#84cc16'},{n:'Average',to:25,c:'#f59e0b'},{n:'Heavy',to:40,c:'#ff5a5f'}];
+const wl=()=>(S.w||[]).slice().sort((a,b)=>a.d<b.d?-1:1);
+const dnum=d=>new Date(d+'T12:00').getTime()/864e5;
+function wRate(){const L=wl().filter(x=>dnum(x.d)>=dnum(dkey(Date.now()))-35);if(L.length<2||dnum(L.at(-1).d)-dnum(L[0].d)<5)return null;
+  const xs=L.map(x=>dnum(x.d)),ys=L.map(x=>x.kg),mx=xs.reduce((a,b)=>a+b)/xs.length,my=ys.reduce((a,b)=>a+b)/ys.length;
+  let n=0,dd=0;xs.forEach((x,i)=>{n+=(x-mx)*(ys[i]-my);dd+=(x-mx)**2});return dd?n/dd*7:null}
+function bfOf(kg){const L=wl();const last=L.at(-1);if(last&&last.bf)return{v:last.bf,est:false};const h=(+S.h||192)/100,bmi=kg/(h*h);return{v:Math.max(4,1.2*bmi+0.23*(+S.age||30)-16.2),est:true,bmi}}
+function renderWeight(){const L=wl(),last=L.at(-1),today=dkey(Date.now());
+  const due=!last||dnum(today)-dnum(last.d)>=7;
+  $('wdue').hidden=!due;$('wdue').querySelector('b').textContent=last?'Weekly weigh-in due':'Log your starting weight';
+  $('wdue').querySelector('small').textContent=last?'Last weigh-in was '+Math.round(dnum(today)-dnum(last.d))+' days ago. Weigh in the morning, before food, for a fair comparison.':'One weigh-in a week is enough to see if you are cutting, holding or gaining.';
+  if(!last){$('wbox').innerHTML='<p class="empty">No weigh-ins yet. Tap Log weight to start tracking.</p>';return}
+  const first=L[0],r=wRate(),bf=bfOf(last.kg),pos=Math.min(100,Math.max(0,(bf.v-4)/(36)*100));const zone=FATS.find(f=>bf.v<f.to)||FATS.at(-1);
+  const st=r==null?{t:'Need 2 weigh-ins a week apart',c:'var(--mute)'}:r>0.2?{t:'Gaining '+r.toFixed(2)+' kg a week',c:'var(--c)'}:r<-0.2?{t:'Cutting '+Math.abs(r).toFixed(2)+' kg a week',c:'var(--p)'}:{t:'Holding steady ('+(r>=0?'+':'')+r.toFixed(2)+' kg a week)',c:'var(--f)'};
+  const kcal=r==null?'':' That is about '+fmt(Math.abs(r*7700/7))+' kcal a day '+(r>0?'above':'below')+' what you burn.';
+  $('wbox').innerHTML=`<div class="wtop"><div><span class="num">${last.kg.toFixed(1)}</span> kg<small>${new Date(last.d+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})} · ${L.length>1?((last.kg-first.kg>=0?'+':'')+(last.kg-first.kg).toFixed(1)+' kg since '+new Date(first.d+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})):'first weigh-in'}</small></div><span class="wst" style="--sc:${st.c}">${esc(st.t)}</span></div>
+   ${r!=null?`<p class="note" style="margin:6px 0 0">${esc(kcal.trim())}</p>`:''}
+   <div class="fig" id="wtfig" style="height:170px;min-height:0"><svg id="wtchart"></svg></div>
+   <div class="fat"><div class="mh"><b>Fat level · ${zone.n}</b><span class="v"><strong>${bf.v.toFixed(0)}%</strong> ${bf.est?'estimated':'measured'}</span></div>
+   <div class="fatm">${FATS.map((f,i)=>`<span style="flex:${f.to-(i?FATS[i-1].to:4)};background:${f.c}"></span>`).join('')}<i style="left:${pos}%"></i></div>
+   <div class="fatl">${FATS.map((f,i)=>`<span style="flex:${f.to-(i?FATS[i-1].to:4)}">${f.n}</span>`).join('')}</div>
+   <small class="left">${bf.est?'Rough estimate from your height, weight and age (BMI '+bf.bmi.toFixed(1)+'). Add a measured body-fat % when you log weight for a real number.':'From the body-fat % you logged on '+new Date(last.d+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})+'.'}</small></div>`;
+  drawW()}
+function drawW(){const s=$('wtchart');if(!s)return;const W=s.clientWidth,H=s.clientHeight,L=wl().slice(-20);if(!W||!L.length)return;
+  const lo=Math.min(...L.map(x=>x.kg))-.6,hi=Math.max(...L.map(x=>x.kg))+.6,x0=dnum(L[0].d),x1=Math.max(x0+1,dnum(L.at(-1).d));
+  const px=d=>16+(dnum(d)-x0)/(x1-x0)*(W-32),py=v=>12+(hi-v)/(hi-lo)*(H-36);
+  const d=L.map((p,i)=>(i?'L':'M')+px(p.d).toFixed(1)+' '+py(p.kg).toFixed(1)).join('');
+  s.innerHTML=`<defs><linearGradient id="wtg" x1="0" x2="1"><stop offset="0" stop-color="var(--a2)"/><stop offset="1" stop-color="var(--a1)"/></linearGradient></defs>`+(L.length>1?`<path d="${d}" fill="none" stroke="url(#wtg)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`:'')+
+   L.map(p=>`<circle cx="${px(p.d)}" cy="${py(p.kg)}" r="4.5" fill="var(--card)" stroke="var(--a1)" stroke-width="2.5"/>`).join('')+
+   `<text x="16" y="${H-6}" font-size="11" fill="currentColor" opacity=".6">${new Date(L[0].d+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})}</text><text x="${W-16}" y="${H-6}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${new Date(L.at(-1).d+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})}</text>`}
+new ResizeObserver(()=>drawW()).observe($('wbox'));
+function openW(){$('wDate').value=dkey(Date.now());const last=wl().at(-1);$('wKg').value=last?last.kg:'';$('wBf').value='';
+  $('wList').innerHTML=wl().slice(-8).reverse().map(x=>`<li><div class="nm"><div>${x.kg.toFixed(1)} kg${x.bf?' · '+x.bf+'% fat':''}</div><small>${new Date(x.d+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</small></div><button class="del" data-wd="${x.d}" aria-label="Delete weigh-in">✕</button></li>`).join('')||'<li class="empty">No weigh-ins yet.</li>';
+  open('wS');setTimeout(()=>$('wKg').focus(),250)}
+document.querySelectorAll('[data-logw]').forEach(b=>b.onclick=openW);
+$('wSave').onclick=()=>{const kg=+$('wKg').value,d=$('wDate').value||dkey(Date.now()),bf=+$('wBf').value;if(!(kg>30&&kg<300)){$('wKg').focus();toast('Enter your weight in kg');return}
+  S.w=(S.w||[]).filter(x=>x.d!==d);const e={d,kg:Math.round(kg*10)/10};if(bf>2&&bf<60)e.bf=Math.round(bf*10)/10;S.w.push(e);save();close('wS');render();
+  const L=wl();const prev=L[L.length-2];celebrate('Weigh-in logged',e.kg.toFixed(1)+' kg'+(prev?' · '+(e.kg-prev.kg>=0?'+':'')+(e.kg-prev.kg).toFixed(1)+' kg since last time':''))};
+$('wList').onclick=e=>{const b=e.target.closest('[data-wd]');if(!b)return;S.w=(S.w||[]).filter(x=>x.d!==b.dataset.wd);save();render();openW()};
 
 render();
 }

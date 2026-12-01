@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="4">
-<script>(function(){var V='4';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{if(sessionStorage.getItem('fit-upd')===m[1])return;sessionStorage.setItem('fit-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
+<meta name="app-version" content="5">
+<script>(function(){var V='5';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{if(sessionStorage.getItem('fit-upd')===m[1])return;sessionStorage.setItem('fit-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script src="../theme.js?v=4"></script>
+<script src="../theme.js?v=5"></script>
 <title>Lift Log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -119,6 +119,8 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
 .pwh{display:flex;gap:10px;align-items:center}.pwa{font-size:34px;line-height:1}.pwh small{display:block;color:var(--mute);font-size:13px}
 .pwm{position:relative;height:16px;border-radius:9px;background:var(--track);margin:16px 0 4px}
 .pwf{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.pwd{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--card);z-index:1}.pws{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;color:var(--mute);text-align:center}.pwn{display:block;font-size:12px;color:var(--mute);margin-top:6px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ladder div{text-align:center;padding:8px 2px;border-radius:12px;background:var(--track);font-size:12px;color:var(--mute)}.ladder div b{display:block;font-size:26px;line-height:1.2;filter:grayscale(1);opacity:.35}.ladder div.got{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 22%,var(--card)),color-mix(in srgb,var(--a2) 22%,var(--card)));color:var(--ink);font-weight:600}.ladder div.got b{filter:none;opacity:1}.ladder h4{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--mute);font-weight:600}
 .pwt{position:absolute;top:-14px;transform:translateX(-50%);font-size:15px}
 .big4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.big4 div{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--sh)}
 .big4 .num{font-size:30px;display:block;line-height:1.1}.big4 small{color:var(--mute);font-size:13px}
@@ -130,7 +132,7 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
 <body>
 <div class="wrap">
  <div id="home">
-  <header><div><h1>Lift Log</h1></div><button class="ib" id="planBtn" aria-label="Edit plan and settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></header>
+  <header><div><h1>Lift Log</h1></div><div style="display:flex"><button class="ib" id="planBtn" aria-label="Edit workout plan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button class="ib" id="setBtn" aria-label="Settings and colours"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
   <p class="sub" id="hSub"></p>
   <div class="seg" role="tablist"><button id="tTrain" aria-pressed="true">Train</button><button id="tProg" aria-pressed="false">Progress</button></div>
   <div id="vTrain">
@@ -148,6 +150,8 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
   <div class="big4" id="sum"></div>
   <h2>Weekly volume</h2>
   <div class="card"><div class="fig" id="wfig" style="height:190px"><svg id="wchart"></svg></div><p class="note" id="wNote"></p></div>
+  <h2>Animal ladder</h2>
+  <div class="card"><div class="ladder" id="ladder"></div></div>
   <h2>Strength animals</h2>
   <div class="card"><p class="note" style="margin-top:0">Your best set on each exercise, as an estimated one-rep max against your body weight. Gorilla is a strong, experienced lifter's level for that move.</p><ul class="hist zoo" id="zoo"></ul></div>
   <h2>Exercise progress</h2>
@@ -176,9 +180,6 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
   <div class="rot" id="rot"></div>
   <div id="tpls"></div>
   <div class="mini"><button id="addTpl">+ Add a day</button></div>
-  <label for="bwIn">Your body weight (kg), for animal power</label><input id="bwIn" type="number" inputmode="decimal" min="30" step="0.1">
-  <label for="restIn">Rest timer between sets (seconds)</label><input id="restIn" type="number" inputmode="numeric" min="0" step="15">
-  <label>Colours (shared with Plate Log)</label><div id="themeBox"></div>
   <button class="pri" style="margin-top:16px" id="savePlan">Save plan</button>
   <p class="note">Sets and reps are targets. In a workout every set starts with what you lifted last time, so you only change what moved.</p>
 </div></div>
@@ -186,6 +187,13 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
 <div class="sheet" id="sumS" role="dialog" aria-modal="true" aria-labelledby="sumH"><div class="pane">
   <div class="ph"><h2 id="sumH">Workout done</h2><button class="ib" data-close aria-label="Close">✕</button></div>
   <div id="sumBody"></div><button class="pri" data-close style="margin-top:14px">Nice</button>
+</div></div>
+<div class="sheet" id="setS" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="pane">
+  <div class="ph"><h2 id="setH">Settings</h2><button class="ib" data-close aria-label="Close">✕</button></div>
+  <label for="bwIn">Your body weight (kg), for animal power</label><input id="bwIn" type="number" inputmode="decimal" min="30" step="0.1">
+  <label for="restIn">Rest timer between sets (seconds)</label><input id="restIn" type="number" inputmode="numeric" min="0" step="15">
+  <label>Colours and theme (shared with Plate Log)</label><div id="themeBox"></div>
+  <button class="pri" style="margin-top:16px" id="saveSet">Save settings</button>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -231,14 +239,17 @@ const doneDays=()=>{const m={};S.sess.forEach(s=>m[s.d]='w');S.restDays.forEach(
 function streak(){const m=doneDays(),today=dkey(Date.now());let n=0;for(let i=m[today]?0:1;i<1000;i++){if(m[dkey(Date.now()-i*864e5)])n++;else break}if(n>(S.best||0))S.best=n;return{n,today:!!m[today]}}
 
 /* --- animal strength: best set's estimated 1-rep max vs body weight, scaled per exercise --- */
-const ANIMALS=[{n:'Chicken',e:'🐔',min:0},{n:'Goat',e:'🐐',min:.2},{n:'Wolf',e:'🐺',min:.4},{n:'Horse',e:'🐎',min:.6},{n:'Bear',e:'🐻',min:.8},{n:'Gorilla',e:'🦍',min:1}];
+const SECS=[{n:'Tiny',at:0},{n:'Wild',at:.27},{n:'Mighty',at:.54},{n:'Beast',at:.81}];
+const ANIMALS=[['Chicken','🐔',0],['Rabbit','🐇',.09],['Cat','🐈',.18],['Fox','🦊',.27],['Goat','🐐',.36],['Wolf','🐺',.45],['Kangaroo','🦘',.54],['Horse','🐎',.63],['Lion','🦁',.72],['Bear','🐻',.81],['Bison','🦬',.9],['Gorilla','🦍',1]].map(([n,e,min],i)=>({n,e,min,lv:i+1,sec:SECS.filter(s=>min>=s.at-1e-9).pop().n}));
 const REF=[[/front squat/,1.5],[/squat|hack/,2],[/romanian|rdl|stiff/,1.8],[/deadlift/,2.5],[/leg press/,3.5],[/incline/,1.2],[/bench|chest press/,1.5],[/overhead|shoulder press|military|ohp/,1],[/dip/,1.6],[/pull-?up|chin/,1.5],[/pulldown|pull down|lat/,1.2],[/row/,1.3],[/hip thrust|glute/,2.5],[/lunge|split|step/,1.2],[/calf/,2.5],[/leg ext/,1.3],[/leg curl|hamstring/,1],[/face pull|rear delt|reverse fly/,.5],[/lateral|side raise/,.35],[/fly|pec deck/,.7],[/hammer/,.55],[/curl/,.6],[/tricep|pushdown|skull|extension|kickback/,.6],[/shrug/,2]];
 const refOf=n=>{n=n.toLowerCase();for(const[r,v]of REF)if(r.test(n))return v;return 1};
 function power(name,best){const bw=+S.bw||91;const pct=best/(bw*refOf(name));let a=ANIMALS[0];for(const x of ANIMALS)if(pct>=x.min)a=x;return{pct,a,i:ANIMALS.indexOf(a)}}
 const bestOf=sets=>Math.max(0,...sets.filter(s=>s.done).map(s=>e1(+s.w,+s.r)));
-function meterHTML(name,best,prev){const p=power(name,best),w=Math.min(100,p.pct*100);
-  return `<div class="pw"><div class="pwh"><span class="pwa">${p.a.e}</span><div><b>${p.a.n} power</b><small>${Math.round(p.pct*100)}% of gorilla · best set ≈ ${fmt(best)} kg max${prev&&best>prev?' · up '+fmt(best-prev)+' kg':''}</small></div></div>
-   <div class="pwm"><div class="pwf" style="width:${w}%"></div>${ANIMALS.slice(1).map(x=>`<span class="pwt" style="left:${x.min*100}%">${x.e}</span>`).join('')}</div></div>`}
+function meterHTML(name,best,prev){const p=power(name,best),w=Math.min(100,p.pct*100),nx=ANIMALS[p.i+1];
+  return `<div class="pw"><div class="pwh"><span class="pwa">${p.a.e}</span><div><b>Level ${p.a.lv} · ${p.a.n}</b><small>${p.a.sec} section · ${Math.round(p.pct*100)}% of gorilla · best set ≈ ${fmt(best)} kg max${prev&&best>prev?' · up '+fmt(best-prev)+' kg':''}</small></div></div>
+   <div class="pwm">${SECS.slice(1).map(s=>`<span class="pwd" style="left:${s.at*100}%"></span>`).join('')}<div class="pwf" style="width:${w}%"></div></div>
+   <div class="pws">${SECS.map(s=>`<span>${s.n}</span>`).join('')}</div>
+   <small class="pwn">${nx?`Next: ${nx.e} ${nx.n} at ${Math.round(nx.min*100)}% (≈${fmt(nx.min*(+S.bw||91)*refOf(name))} kg max)`:'Top of the ladder. Pure gorilla.'}</small></div>`}
 
 let tab=null,view='train';
 function render(){
@@ -342,7 +353,9 @@ function renderProg(){if(view!=='prog')return;const vol=S.sess.reduce((a,s)=>a+(
   $('sum').innerHTML=`<div><span class="num">${S.sess.length}</span><small>workouts</small></div><div><span class="num">${fmt(sets)}</span><small>sets done</small></div><div><span class="num">${vol>=1000?(vol/1000).toFixed(1)+' t':fmt(vol)+' kg'}</span><small>total lifted</small></div><div><span class="num">${prs}</span><small>personal records</small></div><div><span class="num">${Math.round(mins/60*10)/10} h</span><small>time training</small></div><div><span class="num">${streak().n}</span><small>day streak (best ${S.best||0})</small></div>`;
   const best={};S.sess.forEach(s=>s.ex.forEach(e=>{const b=bestOf(e.sets);const k=e.n;if(!best[k])best[k]={n:k,b:0,first:b,c:0};best[k].b=Math.max(best[k].b,b);best[k].c++}));
   const rows=Object.values(best).map(x=>({...x,p:power(x.n,x.b)})).sort((a,b)=>b.p.pct-a.p.pct);
-  $('zoo').innerHTML=rows.length?rows.map(x=>`<li><span class="pwa">${x.p.a.e}</span><div><b>${esc(x.n)}</b><small>${x.p.a.n} · ${Math.round(x.p.pct*100)}% of gorilla · ≈${fmt(x.b)} kg max${x.b>x.first?' · up '+fmt(x.b-x.first)+' kg':''}</small><div class="pwm"><div class="pwf" style="width:${Math.min(100,x.p.pct*100)}%"></div></div></div><span class="note">${x.c}×</span></li>`).join(''):'<li class="empty" style="display:block">Finish a workout to meet your first animal.</li>';
+  $('zoo').innerHTML=rows.length?rows.map(x=>`<li><span class="pwa">${x.p.a.e}</span><div><b>${esc(x.n)}</b><small>${x.p.a.n} · level ${x.p.a.lv} · ${Math.round(x.p.pct*100)}% of gorilla · ≈${fmt(x.b)} kg max${x.b>x.first?' · up '+fmt(x.b-x.first)+' kg':''}</small><div class="pwm"><div class="pwf" style="width:${Math.min(100,x.p.pct*100)}%"></div></div></div><span class="note">${x.c}×</span></li>`).join(''):'<li class="empty" style="display:block">Finish a workout to meet your first animal.</li>';
+  const top=rows.length?Math.max(...rows.map(x=>x.p.i)):-1;
+  $('ladder').innerHTML=SECS.map(s=>`<h4>${s.n}</h4>`+ANIMALS.filter(a=>a.sec===s.n).map(a=>`<div class="${a.lv-1<=top?'got':''}"><b>${a.e}</b>${a.lv}. ${a.n}</div>`).join('')).join('')+'<h4 style="text-align:center;grid-column:1/-1">Unlocked by your strongest exercise</h4>';
   drawWeeks();drawChart()}
 function drawWeeks(){const s=$('wchart'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const mon=new Date();mon.setHours(12,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
   const wk=Array.from({length:8},(_,i)=>{const st=mon.getTime()-(7-i)*7*864e5,en=st+7*864e5;return{st,v:S.sess.filter(x=>{const t=new Date(x.d+'T12:00').getTime();return t>=st&&t<en}).reduce((a,x)=>a+(x.vol||0),0)}});
@@ -363,7 +376,7 @@ $('tM').onclick=()=>{tEnd-=15000;tick()};$('tP').onclick=()=>{tEnd+=15000;tLen+=
 
 /* plan editor */
 let P=null;const PAL=['red','blue','yel','grn'];
-function openPlan(){P=JSON.parse(JSON.stringify({tpl:S.tpl,rot:S.rot}));$('restIn').value=S.rest;$('bwIn').value=S.bw||91;if(window.FitTheme)FitTheme.mount($('themeBox'));drawPlan();$('planS').classList.add('on')}
+function openPlan(){P=JSON.parse(JSON.stringify({tpl:S.tpl,rot:S.rot}));$('restIn').value=S.rest;drawPlan();$('planS').classList.add('on')}
 function drawPlan(){const opts=id=>[...P.tpl.map(t=>[t.id,t.n]),['rest','Rest']].map(([v,n])=>`<option value="${esc(v)}" ${v===id?'selected':''}>${esc(n)}</option>`).join('');
   $('rot').innerHTML=P.rot.map((id,i)=>`<select data-rot="${i}" aria-label="Slot ${i+1}">${opts(id)}<option value="__del">Remove slot</option></select>`).join('')+'<button class="sec" id="addSlot">+</button>';
   $('tpls').innerHTML=P.tpl.map((t,ti)=>`<div class="tpl" style="--col:${COL[t.col]}"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px"><input value="${esc(t.n)}" data-tn="${ti}" aria-label="Day name"><button class="sec" data-tc="${ti}" aria-label="Change colour" style="background:${COL[t.col]};width:48px"></button><button class="sec" data-td="${ti}" aria-label="Delete day">Delete</button></div>
@@ -385,9 +398,12 @@ $('planS').addEventListener('click',e=>{if(e.target===$('planS')||e.target.close
   else if(d.xa){P.tpl[d.xa].ex.push({n:'New exercise',s:3,r:'8-12'});drawPlan();const ins=$('tpls').querySelectorAll(`[data-xn^="${d.xa}."]`);ins[ins.length-1].select()}
   else if(b.id==='addTpl'){P.tpl.push({id:uid(),n:'Day '+(P.tpl.length+1),col:PAL[P.tpl.length%4],ex:[{n:'New exercise',s:3,r:'8-12'}]});drawPlan()}
   else if(b.id==='savePlan'){P.tpl.forEach(t=>{t.n=t.n.trim()||'Day';t.ex=t.ex.filter(x=>x.n.trim()).map(x=>({n:x.n.trim(),s:x.s,r:x.r}))});
-    if(!P.rot.length)P.rot=P.tpl.map(t=>t.id);S.tpl=P.tpl;S.rot=P.rot;S.pos=S.pos%S.rot.length;S.rest=Math.max(0,+$('restIn').value||0);S.bw=Math.max(30,+$('bwIn').value||91);
+    if(!P.rot.length)P.rot=P.tpl.map(t=>t.id);S.tpl=P.tpl;S.rot=P.rot;S.pos=S.pos%S.rot.length;
     tab=null;save();render();$('planS').classList.remove('on');toast('Plan saved')}});
 $('planBtn').onclick=openPlan;
+$('setBtn').onclick=()=>{$('restIn').value=S.rest;$('bwIn').value=S.bw||91;if(window.FitTheme)FitTheme.mount($('themeBox'));$('setS').classList.add('on')};
+$('setS').addEventListener('click',e=>{if(e.target===$('setS')||e.target.closest('[data-close]'))$('setS').classList.remove('on')});
+$('saveSet').onclick=()=>{S.rest=Math.max(0,+$('restIn').value||0);S.bw=Math.max(30,+$('bwIn').value||91);save();render();$('setS').classList.remove('on');toast('Settings saved')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('planS').classList.remove('on')});
 
 /* feedback */

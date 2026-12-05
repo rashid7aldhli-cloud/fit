@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="5">
-<script>(function(){var V='5';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{if(sessionStorage.getItem('fit-upd')===m[1])return;sessionStorage.setItem('fit-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
+<meta name="app-version" content="6">
+<script>(function(){var V='6';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{if(sessionStorage.getItem('fit-upd')===m[1])return;sessionStorage.setItem('fit-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script src="../theme.js?v=5"></script>
+<script src="../theme.js?v=6"></script>
 <title>Lift Log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -127,6 +127,7 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
 .zoo li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.zoo li:first-child{border-top:0}
 .zoo .pwa{font-size:28px}.zoo small{display:block;color:var(--mute);font-size:12px}.zoo .pwm{margin:6px 0 0;height:8px}
 .sumx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:8px 0 12px}.sumx div{background:var(--track);border-radius:12px;padding:10px 4px}.sumx .num{font-size:26px;display:block}.sumx small{font-size:12px;color:var(--mute)}
+.exnote{display:block;font-size:13px;color:var(--a1);font-weight:600;margin-top:2px}.er .ern{grid-column:1/-1;min-height:36px;font-size:13px;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -208,14 +209,18 @@ const dkey=d=>{const z=new Date(d);return z.getFullYear()+'-'+String(z.getMonth(
 const uid=()=>Math.random().toString(36).slice(2,9);
 const e1=(w,r)=>w>0&&r>0?w*(1+Math.min(r,12)/30):0;
 const COL={red:'var(--red)',blue:'var(--blue)',yel:'var(--yel)',grn:'var(--grn)',gry:'var(--gry)'};
-const X=(n,s,r)=>({n,s,r});
-const DEF={v:1,u:0,bw:91,rest:90,inc:2.5,best:0,sess:[],restDays:[],active:null,
-  tpl:[{id:'push',n:'Push',col:'red',ex:[X('Bench press',4,'6-8'),X('Incline dumbbell press',3,'8-10'),X('Overhead press',3,'6-8'),X('Lateral raise',3,'12-15'),X('Cable fly',3,'12'),X('Triceps pushdown',3,'10-12')]},
-       {id:'pull',n:'Pull',col:'blue',ex:[X('Barbell row',4,'6-8'),X('Lat pulldown',3,'8-10'),X('Seated cable row',3,'10'),X('Face pull',3,'15'),X('Barbell curl',3,'10'),X('Hammer curl',3,'12')]},
-       {id:'legs',n:'Legs',col:'yel',ex:[X('Back squat',4,'6-8'),X('Romanian deadlift',3,'8-10'),X('Leg press',3,'10-12'),X('Leg curl',3,'12'),X('Walking lunge',3,'10'),X('Calf raise',4,'12-15')]}],
-  rot:['push','pull','legs','rest','push','pull','legs'],pos:0};
+const X=(n,s,r,note,w)=>Object.assign({n,s,r},note?{note}:{},w?{w}:{});
+const PLAN_V=2;
+const FB=()=>[
+ {id:'fa',n:'A',col:'red',ex:[X('Romanian deadlift',2,'8','or any hamstring machine'),X('Leg extension',3,'10'),X('Incline press',3,'8'),X('T-bar row',3,'8','wide grip'),X('Bicep curl',3,'10','any bicep move, a new variation each time'),X('Side raise',3,'10'),X('Calves',3,''),X('Upper abs',3,'')]},
+ {id:'fb',n:'B',col:'blue',ex:[X('Squat',2,'8'),X('Hyperextension',3,'10','hamstring focus'),X('Pec deck',3,'10'),X('Seated lat pull',3,'10','105 kg',105),X('Rear delt',3,'10'),X('Triceps extension',3,'10'),X('Calves',3,''),X('Lower abs',3,'')]},
+ {id:'fc',n:'C',col:'yel',ex:[X('Good mornings',3,'10','or any glute exercise'),X('Leg extension',3,'10'),X('Chest press',3,'10'),X('Single-arm lat pulldown',3,'10'),X('Side raises',3,'10'),X('Shrugs',3,'10'),X('Calves',3,''),X('Side abs',3,'','obliques')]},
+ {id:'fd',n:'D',col:'grn',ex:[X('Leg press',2,'10'),X('Hamstring curl',3,'10'),X('Chest fly',3,'10'),X('Shoulder press',3,'8'),X('High rows',3,'10'),X('Triceps overhead',3,'10'),X('Lower back',3,'')]}];
+const DEF={v:1,u:0,planV:PLAN_V,bw:91,rest:90,inc:2.5,best:0,sess:[],restDays:[],active:null,tpl:FB(),rot:['fa','fb','fc','fd','rest'],pos:0};
 let S=JSON.parse(JSON.stringify(DEF));
-try{const j=JSON.parse(localStorage.getItem('liftlog')||'null');if(j&&j.tpl)S=Object.assign(S,j)}catch(e){}
+try{const j=JSON.parse(localStorage.getItem('liftlog')||'null');if(j&&j.tpl){S=Object.assign(S,j);S.planV=j.planV||1}}catch(e){}
+function migrate(){if((S.planV||1)<PLAN_V){S.tpl=FB();S.rot=['fa','fb','fc','fd','rest'];S.pos=0;S.planV=PLAN_V;return true}return false}
+if(migrate())try{localStorage.setItem('liftlog',JSON.stringify(S))}catch(e){}
 
 /* storage: phone first, account copy when available */
 let dbRef=null,sT=null;
@@ -225,7 +230,7 @@ function save(){S.u=Date.now();try{localStorage.setItem('liftlog',JSON.stringify
   const id=await user.id();if(!id)return;const ref=db.collection('data/users/'+id).doc('lifts');
   const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
   let v=snap&&typeof snap.data==='function'?snap.data():snap;if(v&&v.data&&v.data.tpl)v=v.data;dbRef=ref;
-  if(v&&v.tpl&&(v.u||0)>(S.u||0)){S=Object.assign(JSON.parse(JSON.stringify(DEF)),v);try{localStorage.setItem('liftlog',JSON.stringify(S))}catch(e){}render()}else save();
+  if(v&&v.tpl&&(v.u||0)>(S.u||0)){S=Object.assign(JSON.parse(JSON.stringify(DEF)),v);S.planV=v.planV||1;migrate();try{localStorage.setItem('liftlog',JSON.stringify(S))}catch(e){}render()}else save();
   $('sync').textContent='Saved on this phone and backed up to your Claude account.'}catch(e){}})();
 
 const tplOf=id=>S.tpl.find(t=>t.id===id);
@@ -241,7 +246,7 @@ function streak(){const m=doneDays(),today=dkey(Date.now());let n=0;for(let i=m[
 /* --- animal strength: best set's estimated 1-rep max vs body weight, scaled per exercise --- */
 const SECS=[{n:'Tiny',at:0},{n:'Wild',at:.27},{n:'Mighty',at:.54},{n:'Beast',at:.81}];
 const ANIMALS=[['Chicken','🐔',0],['Rabbit','🐇',.09],['Cat','🐈',.18],['Fox','🦊',.27],['Goat','🐐',.36],['Wolf','🐺',.45],['Kangaroo','🦘',.54],['Horse','🐎',.63],['Lion','🦁',.72],['Bear','🐻',.81],['Bison','🦬',.9],['Gorilla','🦍',1]].map(([n,e,min],i)=>({n,e,min,lv:i+1,sec:SECS.filter(s=>min>=s.at-1e-9).pop().n}));
-const REF=[[/front squat/,1.5],[/squat|hack/,2],[/romanian|rdl|stiff/,1.8],[/deadlift/,2.5],[/leg press/,3.5],[/incline/,1.2],[/bench|chest press/,1.5],[/overhead|shoulder press|military|ohp/,1],[/dip/,1.6],[/pull-?up|chin/,1.5],[/pulldown|pull down|lat/,1.2],[/row/,1.3],[/hip thrust|glute/,2.5],[/lunge|split|step/,1.2],[/calf/,2.5],[/leg ext/,1.3],[/leg curl|hamstring/,1],[/face pull|rear delt|reverse fly/,.5],[/lateral|side raise/,.35],[/fly|pec deck/,.7],[/hammer/,.55],[/curl/,.6],[/tricep|pushdown|skull|extension|kickback/,.6],[/shrug/,2]];
+const REF=[[/good morning/,1],[/hyperext|back ext|lower back/,.8],[/\babs\b|crunch|oblique/,.5],[/high row/,1.2],[/front squat/,1.5],[/squat|hack/,2],[/romanian|rdl|stiff/,1.8],[/deadlift/,2.5],[/leg press/,3.5],[/incline/,1.2],[/bench|chest press/,1.5],[/overhead|shoulder press|military|ohp/,1],[/dip/,1.6],[/pull-?up|chin/,1.5],[/pulldown|pull down|lat/,1.2],[/row/,1.3],[/hip thrust|glute/,2.5],[/lunge|split|step/,1.2],[/calf/,2.5],[/leg ext/,1.3],[/leg curl|hamstring/,1],[/face pull|rear delt|reverse fly/,.5],[/lateral|side raise/,.35],[/fly|pec deck/,.7],[/hammer/,.55],[/curl/,.6],[/tricep|pushdown|skull|extension|kickback/,.6],[/shrug/,2]];
 const refOf=n=>{n=n.toLowerCase();for(const[r,v]of REF)if(r.test(n))return v;return 1};
 function power(name,best){const bw=+S.bw||91;const pct=best/(bw*refOf(name));let a=ANIMALS[0];for(const x of ANIMALS)if(pct>=x.min)a=x;return{pct,a,i:ANIMALS.indexOf(a)}}
 const bestOf=sets=>Math.max(0,...sets.filter(s=>s.done).map(s=>e1(+s.w,+s.r)));
@@ -264,13 +269,13 @@ function render(){
   $('next').style.setProperty('--col',colOf(tab));
   $('next').innerHTML=`<div class="chips">${[...new Set(S.rot)].map(id=>`<button class="chip" data-tab="${esc(id)}" aria-pressed="${id===tab}">${esc(nameOf(id))}${id===sug?' · next':''}</button>`).join('')}</div>
    <div><span class="num">${esc(nameOf(tab))}</span></div>
-   ${isRest?`<p class="note" style="margin:0">Recovery is part of the plan. Log it so your streak keeps going.</p>`:`<ul>${t.ex.map(x=>`<li>${esc(x.n)} <span style="white-space:nowrap">· ${x.s}×${esc(x.r)}</span></li>`).join('')}</ul>`}
+   ${isRest?`<p class="note" style="margin:0">Recovery is part of the plan. Log it so your streak keeps going.</p>`:`<ul>${t.ex.map(x=>`<li>${esc(x.n)}${x.r?` <span style="white-space:nowrap">· ${x.s}×${esc(x.r)}</span>`:""}</li>`).join('')}</ul>`}
    <button class="pri" id="goBtn" ${isRest&&S.restDays.includes(today)?'disabled':''}>${isRest?(S.restDays.includes(today)?'Rest day logged':'Log rest day'):'Start '+esc(nameOf(tab))}</button>`;
   const st=streak();$('stN').textContent=st.n;$('flame').classList.toggle('lit',st.n>0);
   $('stSub').textContent=(st.today?'Today counts. ':st.n?'Train or log rest today to make it '+(st.n+1)+'. ':'Train or log a rest day to start. ')+'Best: '+S.best+' days.';
   const mon=new Date();mon.setHours(12);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));let wk=0;
   $('week').innerHTML=Array.from({length:7},(_,i)=>{const d=new Date(mon.getTime()+i*864e5),k=dkey(d);const s=S.sess.filter(x=>x.d===k).pop();if(s)wk++;
-    const bg=s?colOf(s.t):m[k]==='r'?COL.gry:'';return `<div>${d.toLocaleDateString(undefined,{weekday:'narrow'})}<i class="${k===today?'now':''}" style="${bg?'background:'+bg+';border-color:'+bg:''}">${s?esc(nameOf(s.t)[0]):m[k]==='r'?'R':''}</i></div>`}).join('');
+    const bg=s?colOf(s.t):m[k]==='r'?COL.gry:'';return `<div>${d.toLocaleDateString(undefined,{weekday:'narrow'})}<i class="${k===today?'now':''}" style="${bg?'background:'+bg+';border-color:'+bg:''}">${s?esc((tplOf(s.t)?nameOf(s.t):s.n)[0]):m[k]==='r'?'R':''}</i></div>`}).join('');
   const trainDays=S.rot.filter(x=>x!=='rest').length;
   const vol=S.sess.reduce((a,s)=>a+(s.vol||0),0),prs=S.sess.reduce((a,s)=>a+(s.prs||0),0);
   $('stats').innerHTML=`<div><span class="num">${wk}/${trainDays}</span><small>sessions this week</small></div><div><span class="num">${vol>=1000?(vol/1000).toFixed(1)+' t':fmt(vol)+' kg'}</span><small>lifted in total</small></div><div><span class="num">${prs}</span><small>personal records</small></div>`;
@@ -297,7 +302,7 @@ $('next').onclick=e=>{const c=e.target.closest('[data-tab]');if(c){tab=c.dataset
   if(e.target.closest('#goBtn')){const today=dkey(Date.now());
     if(tab==='rest'){if(!S.restDays.includes(today))S.restDays.push(today);if(S.rot[S.pos%S.rot.length]==='rest')S.pos++;tab=null;save();render();const st=streak();celebrate(st.n+' day streak','Rest logged. Grow, recover, come back stronger.');return}
     const t=tplOf(tab);S.active={id:uid(),t:t.id,n:t.n,d:today,start:Date.now(),ex:t.ex.map(x=>mkEx(x))};save();render();scrollTo(0,0)}};
-function mkEx(x){const last=lastSets(x.n)||[];return{n:x.n,r:x.r,sets:Array.from({length:Math.max(x.s,1)},(_,i)=>{const l=last[i]||last.at(-1);return{w:l?l.w:'',r:l?l.r:(parseInt(x.r)||''),done:false}})}}
+function mkEx(x){const last=lastSets(x.n)||[];return{n:x.n,r:x.r,note:x.note||'',sets:Array.from({length:Math.max(x.s,1)},(_,i)=>{const l=last[i]||last.at(-1);return{w:l?l.w:(x.w||''),r:l?l.r:(parseInt(x.r)||''),done:false}})}}
 
 /* workout */
 function renderWo(){const A=S.active,col=colOf(A.t);document.documentElement.style.setProperty('--col',col);
@@ -305,7 +310,7 @@ function renderWo(){const A=S.active,col=colOf(A.t);document.documentElement.sty
   $('woSub').textContent=`${dn} of ${all} sets · started ${new Date(A.start).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}`;
   $('woProg').firstElementChild.style.width=(all?dn/all*100:0)+'%';
   $('exList').innerHTML=A.ex.map((e,ei)=>{const last=lastSets(e.n),best=bestE1(e.n,A.start);
-    return `<section class="card ex"><div class="exh"><div><h3>${esc(e.n)}</h3><small>Target ${e.sets.length}×${esc(e.r||'–')}${last?' · last: '+last.map(s=>s.w+'×'+s.r).join(', '):' · first time'}</small></div><button class="ib" data-rmx="${ei}" aria-label="Remove ${esc(e.n)}">⋯</button></div>
+    return `<section class="card ex"><div class="exh"><div><h3>${esc(e.n)}</h3><small>Target ${e.sets.length}×${esc(e.r||'–')}${last?' · last: '+last.map(s=>s.w+'×'+s.r).join(', '):' · first time'}${e.note?`<span class="exnote">${esc(e.note)}</span>`:''}</small></div><button class="ib" data-rmx="${ei}" aria-label="Remove ${esc(e.n)}">⋯</button></div>
      <div class="colh"><span>Set</span><span>kg</span><span>Reps</span><span></span></div>
      ${e.sets.map((s,si)=>`<div class="set ${s.done?'done':''}"><span class="n">${si+1}</span><input inputmode="decimal" type="number" step="any" min="0" value="${esc(s.w)}" data-w="${ei}.${si}" aria-label="${esc(e.n)} set ${si+1} weight"><input inputmode="numeric" type="number" min="0" value="${esc(s.r)}" data-r="${ei}.${si}" aria-label="${esc(e.n)} set ${si+1} reps"><button class="tick" data-tk="${ei}.${si}" aria-label="Done set ${si+1}" aria-pressed="${s.done}">✓</button>${s.done&&best&&e1(s.w,s.r)>best?'<span class="prb">New PR on this set</span>':''}</div>`).join('')}
      ${e.sets.length&&e.sets.every(s=>s.done)?meterHTML(e.n,bestOf(e.sets),bestE1(e.n,A.start)):''}
@@ -381,12 +386,12 @@ function drawPlan(){const opts=id=>[...P.tpl.map(t=>[t.id,t.n]),['rest','Rest']]
   $('rot').innerHTML=P.rot.map((id,i)=>`<select data-rot="${i}" aria-label="Slot ${i+1}">${opts(id)}<option value="__del">Remove slot</option></select>`).join('')+'<button class="sec" id="addSlot">+</button>';
   $('tpls').innerHTML=P.tpl.map((t,ti)=>`<div class="tpl" style="--col:${COL[t.col]}"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px"><input value="${esc(t.n)}" data-tn="${ti}" aria-label="Day name"><button class="sec" data-tc="${ti}" aria-label="Change colour" style="background:${COL[t.col]};width:48px"></button><button class="sec" data-td="${ti}" aria-label="Delete day">Delete</button></div>
    <div class="er note" style="margin-top:8px"><span>Exercise</span><span>Sets</span><span>Reps</span><span></span></div>
-   ${t.ex.map((x,xi)=>`<div class="er"><input value="${esc(x.n)}" data-xn="${ti}.${xi}" aria-label="Exercise"><input type="number" inputmode="numeric" min="1" value="${x.s}" data-xs="${ti}.${xi}" aria-label="Sets"><input value="${esc(x.r)}" data-xr="${ti}.${xi}" aria-label="Reps"><button data-xd="${ti}.${xi}" aria-label="Remove">✕</button></div>`).join('')}
+   ${t.ex.map((x,xi)=>`<div class="er"><input value="${esc(x.n)}" data-xn="${ti}.${xi}" aria-label="Exercise"><input type="number" inputmode="numeric" min="1" value="${x.s}" data-xs="${ti}.${xi}" aria-label="Sets"><input value="${esc(x.r)}" data-xr="${ti}.${xi}" aria-label="Reps"><button data-xd="${ti}.${xi}" aria-label="Remove">✕</button><input class="ern" value="${esc(x.note||'')}" data-xo="${ti}.${xi}" placeholder="Note (optional)" aria-label="Note"></div>`).join('')}
    <div class="mini"><button data-xa="${ti}">+ Exercise</button></div></div>`).join('')}
 const px=k=>k.split('.').map(Number);
 $('planS').addEventListener('input',e=>{const d=e.target.dataset;
   if(d.tn!=null)P.tpl[d.tn].n=e.target.value;if(d.xn){const[a,b]=px(d.xn);P.tpl[a].ex[b].n=e.target.value}
-  if(d.xs){const[a,b]=px(d.xs);P.tpl[a].ex[b].s=Math.max(1,+e.target.value||1)}if(d.xr){const[a,b]=px(d.xr);P.tpl[a].ex[b].r=e.target.value}});
+  if(d.xs){const[a,b]=px(d.xs);P.tpl[a].ex[b].s=Math.max(1,+e.target.value||1)}if(d.xr){const[a,b]=px(d.xr);P.tpl[a].ex[b].r=e.target.value}if(d.xo){const[a,b]=px(d.xo);P.tpl[a].ex[b].note=e.target.value}});
 $('planS').addEventListener('change',e=>{const d=e.target.dataset;if(d.rot!=null){if(e.target.value==='__del')P.rot.splice(d.rot,1);else P.rot[d.rot]=e.target.value;drawPlan()}
   if(d.tn!=null)drawPlan()});
 $('planS').addEventListener('click',e=>{if(e.target===$('planS')||e.target.closest('[data-close]')){$('planS').classList.remove('on');return}
@@ -397,7 +402,7 @@ $('planS').addEventListener('click',e=>{if(e.target===$('planS')||e.target.close
   else if(d.xd){const[a,c]=px(d.xd);P.tpl[a].ex.splice(c,1);drawPlan()}
   else if(d.xa){P.tpl[d.xa].ex.push({n:'New exercise',s:3,r:'8-12'});drawPlan();const ins=$('tpls').querySelectorAll(`[data-xn^="${d.xa}."]`);ins[ins.length-1].select()}
   else if(b.id==='addTpl'){P.tpl.push({id:uid(),n:'Day '+(P.tpl.length+1),col:PAL[P.tpl.length%4],ex:[{n:'New exercise',s:3,r:'8-12'}]});drawPlan()}
-  else if(b.id==='savePlan'){P.tpl.forEach(t=>{t.n=t.n.trim()||'Day';t.ex=t.ex.filter(x=>x.n.trim()).map(x=>({n:x.n.trim(),s:x.s,r:x.r}))});
+  else if(b.id==='savePlan'){P.tpl.forEach(t=>{t.n=t.n.trim()||'Day';t.ex=t.ex.filter(x=>x.n.trim()).map(x=>Object.assign({n:x.n.trim(),s:x.s,r:x.r},x.note&&x.note.trim()?{note:x.note.trim()}:{},x.w?{w:x.w}:{}))});
     if(!P.rot.length)P.rot=P.tpl.map(t=>t.id);S.tpl=P.tpl;S.rot=P.rot;S.pos=S.pos%S.rot.length;
     tab=null;save();render();$('planS').classList.remove('on');toast('Plan saved')}});
 $('planBtn').onclick=openPlan;

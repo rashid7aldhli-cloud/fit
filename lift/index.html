@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="8">
-<script>(function(){var V='8';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{if(sessionStorage.getItem('fit-upd')===m[1])return;sessionStorage.setItem('fit-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
+<meta name="app-version" content="9">
+<script>(function(){var V='9';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{if(sessionStorage.getItem('fit-upd')===m[1])return;sessionStorage.setItem('fit-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script src="../theme.js?v=8"></script>
+<script src="../theme.js?v=9"></script>
 <title>Lift Log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -96,6 +96,12 @@ label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
 .note{font-size:14px;color:var(--mute)}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:40;display:none;max-width:90vw}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+.lvup{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(10,12,30,.55);backdrop-filter:blur(4px);padding:18px}
+.lvup.on{display:flex}.lvc{background:var(--card,#fff);color:var(--ink);border-radius:26px;padding:22px 18px 18px;width:min(420px,100%);max-height:86vh;overflow:auto;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:lvpop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes lvpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}.lvE{font-size:60px;line-height:1;animation:lvb 1.2s ease-in-out infinite alternate}@keyframes lvb{to{transform:translateY(-6px) scale(1.08)}}
+.lvc h2{margin:8px 0 2px}.lvc ul{list-style:none;padding:0;margin:12px 0;text-align:left}.lvc li{padding:10px 0;border-top:1px solid var(--line)}.lvc li b{display:block}.lvc .up{color:var(--a1);font-weight:700}
+.lvc .bar{height:10px;border-radius:6px;background:var(--track);margin:6px 0 3px;overflow:hidden;position:relative}.lvc .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--a1),var(--a2));border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.lvc .bar s{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--ink) 25%,transparent)}.lvc small{color:var(--mute);font-size:12.5px}
 .cheer{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:51;background:var(--ink);color:var(--bg);padding:18px 24px;border-radius:20px;text-align:center;pointer-events:none;transition:.35s cubic-bezier(.2,1.4,.4,1);max-width:88vw}
 .cheer.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.cheer .num{font-size:34px;display:block;line-height:1.1}
 @media (prefers-reduced-motion:reduce){.flame.lit{animation:none}.pane{animation:none}.prog div{transition:none}}
@@ -121,7 +127,7 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
 .pwf{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .pwd{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--card);z-index:1}.pws{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;color:var(--mute);text-align:center}.pwn{display:block;font-size:12px;color:var(--mute);margin-top:6px}
 .body{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.body figure{margin:0;text-align:center}.body figcaption{font-size:12px;color:var(--mute);font-weight:600}
-.body svg{width:100%;max-width:230px;height:auto}.body .sil{fill:color-mix(in srgb,var(--ink) 14%,var(--bg));stroke:color-mix(in srgb,var(--ink) 30%,var(--bg));stroke-width:.6}.body .nm{pointer-events:none}.body .m{cursor:pointer}.body .m path:first-child,.body .nm path:first-child{stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:.5}.body .m.sel path:first-child{stroke:var(--ink);stroke-width:1.6}
+.body svg{width:100%;max-width:230px;height:auto}.body .sil{fill:#ece3d9;stroke:#7a5149;stroke-width:.7}.body .fg{stroke:#efc6a6;stroke-width:3;stroke-linecap:round;fill:none}.body .sk{stroke:#b98a7a;stroke-width:.4}.body svg{filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}.body .nm{pointer-events:none}.body .m{cursor:pointer}.body .m path:first-child,.body .nm path:first-child{stroke:#6b3a33;stroke-opacity:.55;stroke-width:.45}.body .m.sel path:first-child{stroke:var(--ink);stroke-width:1.6}
 .blg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute);margin-top:8px}.blg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px}
 .works{display:block;margin-top:3px;font-size:12px;color:var(--mute)}.works b{color:var(--a1);font-weight:600}
 .ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ladder div{text-align:center;padding:8px 2px;border-radius:12px;background:var(--track);font-size:12px;color:var(--mute)}.ladder div b{display:block;font-size:26px;line-height:1.2;filter:grayscale(1);opacity:.35}.ladder div.got{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 22%,var(--card)),color-mix(in srgb,var(--a2) 22%,var(--card)));color:var(--ink);font-weight:600}.ladder div.got b{filter:none;opacity:1}.ladder h4{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--mute);font-weight:600}
@@ -206,6 +212,7 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div class="lvup" id="lvup" role="dialog" aria-modal="true" aria-labelledby="lvH"><div class="lvc"><div class="lvE" id="lvE">🏆</div><h2 id="lvH">Workout done</h2><p class="note" id="lvS"></p><ul id="lvL"></ul><button class="pri" id="lvOk">Nice</button></div></div>
 <div class="cheer" id="cheer" role="status"><span class="num" id="chT"></span><span id="chS"></span></div>
 
 <script>
@@ -259,8 +266,9 @@ const doneDays=()=>{const m={};S.sess.forEach(s=>m[s.d]='w');S.restDays.forEach(
 function streak(){const m=doneDays(),today=dkey(Date.now());let n=0;for(let i=m[today]?0:1;i<1000;i++){if(m[dkey(Date.now()-i*864e5)])n++;else break}if(n>(S.best||0))S.best=n;return{n,today:!!m[today]}}
 
 /* --- animal strength: best set's estimated 1-rep max vs body weight, scaled per exercise --- */
-const SECS=[{n:'Tiny',at:0},{n:'Wild',at:3/11},{n:'Mighty',at:6/11},{n:'Beast',at:9/11}];
-const ANIMALS=[['Chicken','🐔',0/11],['Rabbit','🐇',1/11],['Cat','🐈',2/11],['Fox','🦊',3/11],['Goat','🐐',4/11],['Wolf','🐺',5/11],['Kangaroo','🦘',6/11],['Horse','🐎',7/11],['Lion','🦁',8/11],['Bear','🐻',9/11],['Bison','🦬',10/11],['Gorilla','🦍',11/11]].map(([n,e,min],i)=>({n,e,min,lv:i+1,sec:SECS.filter(s=>min>=s.at-1e-9).pop().n}));
+const AN=[['Chicken','🐔'],['Duck','🦆'],['Rabbit','🐇'],['Cat','🐈'],['Monkey','🐒'],['Fox','🦊'],['Goat','🐐'],['Wolf','🐺'],['Deer','🦌'],['Kangaroo','🦘'],['Panther','🐆'],['Horse','🐎'],['Lion','🦁'],['Tiger','🐅'],['Bear','🐻'],['Bison','🦬'],['Rhino','🦏'],['Elephant','🐘'],['Mammoth','🦣'],['Gorilla','🦍']],NA=AN.length;
+const SECS=['Tiny','Wild','Mighty','Beast','Legend'].map((n,k)=>({n,at:k*4/(NA-1)}));
+const ANIMALS=AN.map(([n,e],i)=>({n,e,min:i/(NA-1),lv:i+1,sec:SECS[Math.min(4,Math.floor(i/4))].n}));
 /* Real strength standards: male 1RM in kg at 90 kg body weight for Beginner, Novice, Intermediate, Advanced, Elite
    (stronger than 5%, 20%, 50%, 80%, 95% of lifters). 'sl' = Strength Level data, 'est' = estimated from a similar exercise. */
 const STD=[
@@ -286,11 +294,12 @@ function stdOf(n){n=n.toLowerCase();for(const[r,v,s]of STD)if(r.test(n)){const k
 const OLDREF=[[/good morning/,1],[/hyperext|back ext|lower back/,.8],[/front squat/,1.5],[/squat|hack/,2],[/romanian|rdl|stiff/,1.8],[/deadlift/,2.5],[/leg press/,3.5],[/hammer/,.55],[/wrist/,.6],[/curl/,.6],[/leg ext/,1.3],[/incline.*(press|bench)|smith.*incline/,1.2],[/bench|chest press|smith/,1.5],[/rear delt|reverse fly|face pull/,.5],[/fly|pec deck/,.7],[/shoulder press|overhead press|military|ohp/,1],[/lateral|side raise/,.35],[/pushdown|tricep|skull|overhead/,.6],[/pull.?down|lat pull/,1.2],[/row/,1.3],[/calf/,2.5],[/abduct|adduct|hip/,1.6],[/shrug/,2]];
 function easeOf(name,E){const n=name.toLowerCase(),o=OLDREF.find(([r])=>r.test(n));if(!o)return .85;const g=o[1]*(+S.bw||91),G=1.15*E;return Math.max(.7,Math.min(1,(g+G)/2/G))}
 function power(name,best){const st=stdOf(name);if(!st||!(best>0))return null;const[B,N,I,A,E]=st.v,f=easeOf(name,E);
-  const T=[0,.6*B,B,(B+N)/2,N,(N+I)/2,I,(I+A)/2,A,(A+E)/2,E,1.15*E].map(x=>x*f);let i=0;for(let k=0;k<12;k++)if(best>=T[k])i=k;
-  const frac=i<11?Math.min(1,(best-T[i])/(T[i+1]-T[i])):0,pct=Math.min(1,(i+frac)/11);
+  const T=[0,.6*B,B,(B+N)/2,N,(N+I)/2,I,(I+A)/2,A,(A+E)/2,E,1.15*E].map(x=>x*f);let k=0;for(let j=0;j<12;j++)if(best>=T[j])k=j;
+  const pos=k<11?k+Math.min(1,(best-T[k])/(T[k+1]-T[k])):11,pct=pos/11,ai=Math.min(NA-1,Math.floor(pct*(NA-1)+1e-9)),prog=ai<NA-1?pct*(NA-1)-ai:1;
+  const at=x=>{const q=Math.min(10,Math.floor(x));return T[q]+(T[q+1]-T[q])*(x-q)},i=ai;
   const lk=best>=E?5:best>=A?4:best>=I?3:best>=N?2:best>=B?1:0;
   const PA=[0,B,N,I,A,E,1.15*E],pr=Math.min(99,PCT[lk]+(PCT[lk+1]-PCT[lk])*Math.min(1,(best-PA[lk])/(PA[lk+1]-PA[lk])));
-  return{pct,a:ANIMALS[i],i,lvl:LV[lk],lk,beat:Math.round(pr),next:T[i+1],est:st.src==='est'}}
+  return{pct,prog,a:ANIMALS[i],i,lvl:LV[lk],lk,beat:Math.round(pr),next:i<NA-1?at((i+1)*11/(NA-1)):0,est:st.src==='est'}}
 /* muscles each exercise works: [primary...], [secondary...] */
 const MUS={chest:'Chest',fdelt:'Front delts',sdelt:'Side delts',rdelt:'Rear delts',bi:'Biceps',tri:'Triceps',fore:'Forearms',abs:'Abs',traps:'Traps',ub:'Upper back',lats:'Lats',lb:'Lower back',glute:'Glutes',quad:'Quads',ham:'Hamstrings',add:'Adductors',calf:'Calves'};
 const WORKS=[[/leg ext/,['quad']],[/leg press/,['quad','glute'],['ham','add']],[/squat|hack|lunge/,['quad','glute'],['add','lb']],
@@ -308,7 +317,7 @@ function meterHTML(name,best,prev){const p=power(name,best);if(!p)return '';cons
   return `<div class="pw"><div class="pwh"><span class="pwa">${p.a.e}</span><div><b>${p.a.n}</b> <span class="note">· real level: ${p.lvl}</span><small>Stronger than about ${p.beat}% of lifters${p.est?' (estimated standard)':''} · best set ≈ ${fmt(best)} kg max${prev&&best>prev?' · up '+fmt(best-prev)+' kg':''}</small></div></div>
    <div class="pwm">${SECS.slice(1).map(s=>`<span class="pwd" style="left:${s.at*100}%"></span>`).join('')}<div class="pwf" style="width:${w}%"></div></div>
    <div class="pws">${SECS.map(s=>`<span>${s.n}</span>`).join('')}</div>
-   <small class="pwn">${nx?`Next: ${nx.e} ${nx.n} at ≈${fmt(p.next)} kg max`:'Gorilla: beyond elite for this lift.'}</small></div>`}
+   <small class="pwn">${nx?`${Math.round(p.prog*100)}% of the way to ${nx.e} ${nx.n} (≈${fmt(p.next)} kg max)`:'Gorilla: beyond elite for this lift.'}</small></div>`}
 
 let tab=null,view='train';
 function render(){
@@ -404,7 +413,15 @@ $('finBtn').onclick=()=>{const A=S.active;const ex=A.ex.map(e=>({n:e.n,sets:e.se
    <p class="note">${fmt(reps)} reps · ${prs?prs+' personal record'+(prs>1?'s':''):'no new records this time'} · ${st.n} day streak</p>
    <ul class="hist zoo">${ex.map(e=>{const b=bestOf(e.sets),p=power(e.n,b),v=e.sets.reduce((x,s)=>x+s.w*s.r,0);return `<li><span class="pwa">${p?p.a.e:'💪'}</span><div><b>${esc(e.n)}</b><small>${e.sets.length} sets · ${fmt(v)} kg${p?' · '+p.a.n+', '+p.lvl:''}</small>${p?`<div class="pwm"><div class="pwf" style="width:${p.pct*100}%"></div></div>`:''}</div><span></span></li>`}).join('')}</ul>`;
   $('sumS').classList.add('on');
-  celebrate(A.n+' done',`${sets} sets · ${fmt(vol)} kg moved${prs?' · '+prs+' PR'+(prs>1?'s':''):''}`)};
+  const lv=ex.map(e=>{const b=bestOf(e.sets),pb=bestE1(e.n,A.start),now=power(e.n,Math.max(b,pb)),was=pb?power(e.n,pb):null;return now&&{n:e.n,now,was,up:was?now.i>was.i:true,gain:was?Math.max(0,(now.pct-was.pct)*(NA-1)*100):null}}).filter(Boolean);
+  const ups=lv.filter(x=>x.up&&x.was).length;
+  $('lvE').textContent=ups?lv.find(x=>x.up&&x.was).now.a.e:'🏆';$('lvH').textContent=ups?ups+' level up'+(ups>1?'s':'')+'!':A.n+' done';
+  $('lvS').textContent=`${sets} sets · ${vol>=1000?(vol/1000).toFixed(2)+' t':fmt(vol)+' kg'} lifted${prs?' · '+prs+' PR'+(prs>1?'s':''):''}`;
+  $('lvL').innerHTML=lv.map(x=>{const nx=ANIMALS[x.now.i+1],start=x.was&&x.was.i===x.now.i?x.was.prog*100:0;return `<li><b>${x.now.a.e} ${esc(x.n)}</b>
+    <small>${x.was?(x.up?`<span class="up">Level up: ${x.was.a.e} ${x.was.a.n} → ${x.now.a.e} ${x.now.a.n}</span>`:`${x.now.a.n}${x.gain>=1?` · <span class="up">+${Math.round(x.gain)}% progress</span>`:' · held steady'}`):`First rating: ${x.now.a.n}`} · real level ${x.now.lvl}</small>
+    <div class="bar"><s style="width:${start}%"></s><i data-w="${x.now.prog*100}" style="width:${start}%"></i></div><small>${nx?`${Math.round(x.now.prog*100)}% of the way to ${nx.e} ${nx.n}`:'Top of the ladder'}</small></li>`}).join('');
+  $('lvup').classList.add('on');setTimeout(()=>document.querySelectorAll('#lvL .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),120)};
+$('lvOk').onclick=()=>$('lvup').classList.remove('on');$('lvup').addEventListener('click',e=>{if(e.target===$('lvup'))$('lvup').classList.remove('on')});
 $('sumS').addEventListener('click',e=>{if(e.target===$('sumS')||e.target.closest('[data-close]'))$('sumS').classList.remove('on')});
 $('tTrain').onclick=()=>{view='train';render()};$('tProg').onclick=()=>{view='prog';render();scrollTo(0,0)};
 function renderProg(){if(view!=='prog')return;const vol=S.sess.reduce((a,s)=>a+(s.vol||0),0),sets=S.sess.reduce((a,s)=>a+s.ex.reduce((x,e)=>x+e.sets.length,0),0),prs=S.sess.reduce((a,s)=>a+(s.prs||0),0);
@@ -419,44 +436,61 @@ function renderProg(){if(view!=='prog')return;const vol=S.sess.reduce((a,s)=>a+(
 /* body map */
 /* body map: anatomical left half, mirrored for the right. [muscle, fibre angle, path] */
 const HALF='M100 44C96 44 93 46 92 50L91 56C84 60 72 62 62 64C50 67 45 78 44 92C43 106 42 120 43 132C41 146 38 160 36 176C34 190 33 200 32 210C31 218 34 224 38 222L42 214C44 204 48 192 52 178C56 164 58 150 59 138C61 126 62 114 63 104L66 118C67 136 68 152 69 166C69 178 67 190 67 204C66 230 67 256 70 280C72 296 72 308 71 322C70 346 73 370 76 392C75 398 76 404 82 404L92 404C94 398 93 392 93 386C95 364 95 344 94 324C93 312 94 304 95 296C96 270 97 240 98 210L100 206Z';
-const FORE=[['fore',-15,'M53 142C48 148 45 158 44 168C47 168 51 160 55 152C57 148 58 144 57 142Z'],['fore',10,'M57 146C56 160 50 178 44 196L39 196C40 182 43 168 46 158C49 150 53 144 57 146Z'],['',0,'M36 198C33 208 34 218 38 222L43 214C44 206 43 200 41 196Z']];
-const ART={front:[['',70,'M93 47C95 52 97 58 99 64L96 64C94 58 92 53 92 49Z'],['traps',-20,'M92 53C88 58 80 61 68 63C78 66 86 66 93 62Z'],
- ['lats',0,'M64 96C62 106 64 116 68 126L70 112C68 106 66 101 64 96Z'],['',-50,'M71 110C69 116 69 124 70 130L75 125L73 120L76 115Z'],
- ['chest',-30,'M98 66L76 68C70 72 66 78 64 84C76 81 88 81 98 83Z'],['chest',-8,'M98 85C88 83 76 84 64 87C63 95 66 102 72 106C82 110 92 110 98 106Z'],
- ['fdelt',60,'M72 64C61 64 53 70 50 80C54 82 58 86 60 93C62 84 66 76 75 70Z'],['sdelt',80,'M50 80C46 90 45 102 47 112C51 106 56 99 60 93C58 86 54 82 50 80Z'],
+const FORE=[['fore',-15,'M53 142C48 148 45 158 44 168C47 168 51 160 55 152C57 148 58 144 57 142Z'],['fore',10,'M57 146C56 160 50 178 44 194L39 194C40 182 43 168 46 158C49 150 53 144 57 146Z'],
+ ['skin',0,'M44 193C38 193 34 197 33 203L32 213C33 218 37 220 41 219L45 212C46 206 46 199 44 193Z'],['fing',0,'M33 214L29 226M36 216L33 230M39 217L37 230M42 215L41 226M45 205L49 213']];
+const HAND=FORE;
+const ART={front:[['skin',0,'M100 7C91 7 85 14 85 24C85 34 90 43 100 45Z'],['skin',0,'M86 21C83 21 83 29 86 30Z'],
+ ['',0,'M88 15C91 9 97 8 100 8V18H89Z'],['',20,'M86 17C85 21 85 26 86 29L89 26V19Z'],['',0,'M89 20C91 17 96 17 98 20C96 26 91 27 89 23Z'],['eye',0,'M90.5 22.5C92 21 95.5 21 97 22.5C95.5 24 92 24 90.5 22.5Z'],['dark',0,'M93.8 21.6a1 1 0 1 0 .1 0Z'],
+ ['skin',0,'M100 21L98.5 30C99 31.5 100 31.6 100 31.6Z'],['',-30,'M89 29C91 33 94 36 97 37L98 35C95 33 92 30 90 27Z'],['',10,'M86 30C86 36 88 40 92 43L93 39C91 36 89 33 88 29Z'],
+ ['',90,'M95 37C97 35.4 100 35.4 100 35.4V40.6C98 40.6 96 39.6 95 38Z'],['dark',0,'M95.5 38C97 37.6 99 37.6 100 37.8V38.4C99 38.3 97 38.3 95.5 38Z'],
+ ['',70,'M93 45C94 51 96 57 99 63L96 64C94 58 92 52 91 47Z'],['traps',-20,'M91 54C86 59 78 62 66 64C78 67 87 66 95 63C93 60 92 57 91 54Z'],
+ ['lats',0,'M64 96C62 106 64 116 68 126L70 112C68 106 66 101 64 96Z'],
+ ['',-20,'M68 108L77 111L70 115Z'],['',-20,'M69 117L78 120L70 123Z'],['',-20,'M70 125L78 128L71 131Z'],
+ ['chest',-30,'M99 66L77 68C71 72 67 78 65 84C77 81 89 81 99 83Z'],['chest',-8,'M99 85C89 83 77 84 65 87C64 95 67 102 73 106C83 110 92 110 99 107Z'],
+ ['fdelt',60,'M73 65C61 64 52 70 49 81C53 83 57 87 59 94C62 85 67 77 76 70Z'],['sdelt',85,'M49 81C45 91 44 103 46 113C50 107 55 100 59 94C57 88 53 84 49 81Z'],
  ['bi',0,'M61 96C55 104 52 118 53 132C55 140 59 142 62 140C65 128 66 112 64 100Z'],['tri',5,'M49 113C46 122 45 132 46 142L51 144C51 132 52 120 55 108Z'],...FORE,
- ['abs',40,'M86 112C78 116 72 126 71 140C70 156 72 170 76 182C80 188 84 192 88 196L87 160C86 142 86 126 86 112Z'],
- ['abs',0,'M89 110H99V124H89C88 118 88 114 89 110Z'],['abs',0,'M89 127H99V141H89Z'],['abs',0,'M89 144H99V157H89Z'],['abs',0,'M89 160H99V192C95 190 91 184 89 176Z'],
- ['add',-15,'M97 206C92 214 89 228 88 244C90 236 94 226 98 216Z'],
- ['quad',8,'M72 200C68 220 68 248 72 272C74 282 77 290 80 294C80 270 78 240 80 214C78 206 75 202 72 200Z'],['quad',0,'M81 206C79 230 80 262 84 288L90 290C92 264 92 234 88 212C86 206 84 204 81 206Z'],
- ['quad',-25,'M90 256C94 266 96 280 93 294C90 296 86 296 84 292C88 284 90 272 90 256Z'],['',0,'M80 298C78 304 80 310 85 310C90 310 92 304 90 298Z'],
- ['calf',0,'M76 314C73 326 73 340 75 352L78 352C78 338 78 326 79 314Z'],['calf',3,'M80 313C78 332 78 352 80 372L84 372C86 352 86 332 84 313Z'],['calf',0,'M87 313C92 324 93 340 91 356L87 358C86 340 86 326 86 313Z']],
- back:[['lats',-35,'M70 114C68 128 70 146 76 164C82 174 90 180 99 184L99 150C94 140 88 128 84 116Z'],
- ['traps',-30,'M100 44L93 48C88 56 78 60 66 64C76 68 84 76 90 90C94 102 97 116 100 134Z'],
- ['ub',-30,'M72 88C70 96 72 104 78 110C84 106 88 100 90 93C84 88 78 86 72 88Z'],['ub',-10,'M68 100C70 106 74 112 78 114L80 111C76 107 72 103 68 100Z'],
- ['rdelt',-70,'M66 66C58 66 52 72 50 80C56 84 64 86 72 86C72 78 70 72 66 66Z'],['sdelt',80,'M50 80C46 90 45 102 47 112C51 106 56 99 60 93C58 88 54 84 50 80Z'],
- ['tri',0,'M62 96C56 104 54 118 55 132C57 138 61 140 64 138C66 124 66 110 64 98Z'],['tri',8,'M52 100C47 110 45 122 46 136L52 140C52 126 54 112 58 102Z'],...FORE,
- ['lb',0,'M92 136C90 152 90 170 92 188L99 190V136Z'],
- ['glute',-40,'M74 184C72 192 72 198 74 204C82 200 90 196 97 192C90 186 82 182 74 184Z'],['glute',-50,'M99 194C88 194 78 200 74 212C74 226 82 236 99 236Z'],
- ['ham',8,'M74 238C70 258 72 280 78 298L86 298C86 278 86 258 86 240Z'],['ham',-5,'M88 240C88 260 89 280 88 298L95 298C97 278 98 258 98 240Z'],
+ ['abs',40,'M87 112C79 116 73 126 72 140C71 156 72 170 76 182C80 188 84 192 88 196L88 160C87 142 87 126 87 112Z'],
+ ['abs',0,'M89.5 110H99V124H89.5C89 118 89 114 89.5 110Z'],['abs',0,'M89.5 126H99V140H89.5Z'],['abs',0,'M89.5 142H99V156H89.5Z'],['abs',0,'M89.5 158H99V194C95 192 91 186 89.5 178Z'],
+ ['',-20,'M70 186C68 194 68 200 70 207L76 204C74 198 73 192 72 186Z'],
+ ['add',-15,'M98 208C92 216 89 230 88 246C91 238 95 228 99 220Z'],
+ ['quad',8,'M72 202C68 220 68 248 72 272C74 282 77 290 80 294C80 270 78 240 80 214C78 208 75 204 72 202Z'],['quad',0,'M81 208C79 230 80 262 84 288L90 290C92 264 92 234 88 212C86 208 84 206 81 208Z'],
+ ['quad',-25,'M90 256C94 266 96 280 93 294C90 296 86 296 84 292C88 284 90 272 90 256Z'],['',-35,'M73 204C80 222 88 242 95 266L92.5 268C86 246 78 226 71.5 208Z'],
+ ['ten',0,'M80 296C78 302 80 308 85 309C90 308 92 302 90 296Z'],
+ ['calf',0,'M76 314C73 326 73 340 75 354L78 354C78 340 78 326 79 314Z'],['calf',3,'M80 313C78 332 78 352 80 374L84 374C86 352 86 332 84 313Z'],['calf',0,'M87 313C92 324 93 340 91 356L87 358C86 340 86 326 86 313Z'],
+ ['calf',-5,'M87 360C90 368 90 376 89 386L86 386C86 376 86 368 87 360Z'],['ten',0,'M80 376L84 376L86 390L78 390Z'],
+ ['skin',0,'M77 389C74 396 72 401 73 405C80 407 88 407 94 405C95 400 94 395 93 389Z'],['fing',0,'M75 406L75 408M79 406L79 409M83 406L83 409M87 406L87 409M91 405L92 408']],
+ back:[['skin',0,'M100 7C91 7 85 14 85 24C85 34 90 43 100 45Z'],['skin',0,'M86 21C83 21 83 29 86 30Z'],['hair',0,'M100 6C90 6 84 13 84 22C84 30 87 35 91 38C95 40 98 40 100 40Z'],
+ ['',0,'M92 38C93 42 93 46 92 50L99 50V40C96 40 94 39 92 38Z'],
+ ['lats',-35,'M70 114C68 128 70 146 76 164C82 174 90 180 99 184L99 150C94 140 88 128 84 116Z'],
+ ['traps',-30,'M100 42L93 47C88 56 78 61 66 64C76 68 84 76 90 90C94 102 97 116 100 136Z'],['ub',-50,'M99 82C94 85 90 90 88 96C90 104 94 110 99 116Z'],
+ ['ub',-30,'M72 88C70 96 72 104 78 110C84 106 88 100 89 93C84 88 78 86 72 88Z'],['ub',-10,'M68 100C70 106 74 112 78 114L80 111C76 107 72 103 68 100Z'],
+ ['rdelt',-70,'M66 66C58 66 52 72 50 80C56 84 64 86 72 86C72 78 70 72 66 66Z'],['sdelt',85,'M50 80C46 90 45 102 47 112C51 106 56 99 60 93C58 88 54 84 50 80Z'],
+ ['tri',0,'M62 96C56 104 54 118 55 132C57 138 61 140 64 138C66 124 66 110 64 98Z'],['tri',8,'M52 100C47 110 45 122 46 136L52 140C52 126 54 112 58 102Z'],['ten',0,'M55 133C55 137 57 141 61 142L64 138C61 139 58 137 55 133Z'],...FORE,
+ ['lb',0,'M93 136C91 152 91 170 93 190L98.5 191V136Z'],['ten',0,'M99 168L93 182L99 196Z'],
+ ['glute',-40,'M73 184C71 192 71 198 73 205C82 201 90 197 97 193C90 186 82 182 73 184Z'],['glute',-50,'M99 195C88 195 78 201 74 213C74 227 82 237 99 237Z'],
+ ['ten',0,'M70 210C69 236 70 262 74 292L77 292C74 262 73 236 74 212Z'],
+ ['ham',8,'M76 239C72 259 73 280 78 298L86 298C86 278 86 258 86 241Z'],['ham',-5,'M88 241C88 260 89 280 88 298L94 298C96 278 96 258 96 241Z'],['add',-10,'M97 238C95 252 95 264 96 276L99 276V238Z'],
+ ['ten',0,'M78 298C80 304 86 306 90 306C92 304 93 301 94 298Z'],
  ['calf',5,'M76 308C71 320 71 336 76 352C80 350 84 344 86 336C86 324 84 314 82 308Z'],['calf',-5,'M87 308C92 316 94 332 91 350C89 354 87 354 86 336Z'],
- ['calf',0,'M77 354C78 366 80 378 84 388L90 388C92 374 92 362 91 352C88 358 82 358 77 354Z']]};
-const FANG=[...new Set([...ART.front,...ART.back].map(x=>x[1]))];
-const BDEFS=`<svg width="0" height="0" style="position:absolute"><defs>${FANG.map(a=>`<pattern id="fib${a<0?'m'+(-a):a}" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M1.2 0V2.4" stroke="#000" stroke-opacity=".2" stroke-width=".55"/></pattern>`).join('')}
+ ['calf',0,'M77 354C78 366 80 378 84 386L90 386C92 374 92 362 91 352C88 358 82 358 77 354Z'],['ten',0,'M84 386C85 392 85 396 84 400L90 400C89 396 89 392 90 386Z'],
+ ['skin',0,'M79 398C77 403 79 407 85 407C91 407 93 403 92 398Z']]};
+const NEU={'':'#c0675b',skin:'#efc6a6',ten:'#f2ebe3',eye:'#fff',dark:'#3a2522',hair:'#3b2a24'},FANG=[...new Set([...ART.front,...ART.back].map(x=>x[1]))];
+const BDEFS=`<svg width="0" height="0" style="position:absolute"><defs>${FANG.map(a=>`<pattern id="fib${a<0?'m'+(-a):a}" width="1.9" height="1.9" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M.95 0V1.9" stroke="#000" stroke-opacity=".26" stroke-width=".5"/></pattern>`).join('')}
  <linearGradient id="shd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs></svg>`;
-const LVC=['#94a3b8','#60a5fa','#2dd4bf','#4ade80','#facc15','#fb923c','#ef4444'],LVN=['🐔 Chicken–Rabbit','🐈 Cat–Fox','🐐 Goat–Wolf','🦘 Kangaroo–Horse','🦁 Lion–Bear','🦬 Bison','🦍 Gorilla'];
+const LVC=['#7dd3fc','#2dd4bf','#a3e635','#facc15','#fb923c','#8b5cf6'],LVN=['🐔 Tiny','🐒 Wild','🦌 Mighty','🦁 Beast','🦏 Legend','🦍 Gorilla'];
 let bodyMode='str',bodySel=null,bodyData={};
 function drawBody(best){const M={};Object.keys(MUS).forEach(k=>M[k]={s:-1,ex:[],sets:0});
-  Object.values(best).forEach(x=>{const p=power(x.n,x.b),w=worksOf(x.n);w.p.concat(w.s).forEach((k,j)=>{const pri=j<w.p.length;M[k].ex.push(x.n);if(p){const sc=p.pct*11*(pri?1:.75);if(sc>M[k].s){M[k].s=sc;M[k].by=x.n;M[k].real=p.lvl}}else if(M[k].s<0)M[k].s=-.5})});
+  Object.values(best).forEach(x=>{const p=power(x.n,x.b),w=worksOf(x.n);w.p.concat(w.s).forEach((k,j)=>{const pri=j<w.p.length;M[k].ex.push(x.n);if(p){const sc=p.pct*(pri?1:.8);if(sc>M[k].s){M[k].s=sc;M[k].by=x.n;M[k].real=p.lvl}}else if(M[k].s<0)M[k].s=-.5})});
   const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
   S.sess.filter(s=>new Date(s.d+'T12:00')>=mon).forEach(s=>s.ex.forEach(e=>{const w=worksOf(e.n),n=e.sets.length;w.p.forEach(k=>M[k].sets+=n);w.s.forEach(k=>M[k].sets+=n/2)}));
-  bodyData=M;const WK=['var(--track)','color-mix(in srgb,var(--a1) 35%,var(--track))','color-mix(in srgb,var(--a1) 70%,var(--track))','var(--a1)'];
-  const lv=s=>s<0?-1:Math.min(6,Math.floor(s/2)+(s>=11?1:0));
-  const col=k=>{if(!k)return 'var(--track)';const m=M[k];if(bodyMode==='wk'){const v=m.sets;return WK[v<=0?0:v<4?1:v<10?2:3]}return m.s===-1?'var(--track)':LVC[Math.max(0,lv(m.s))]};
-  const half=v=>ART[v].map(([k,a,d])=>`<g${k?` class="m${bodySel===k?' sel':''}" data-mu="${k}"`:' class="nm"'}><path d="${d}" fill="${col(k)}"/><path d="${d}" fill="url(#fib${a<0?'m'+(-a):a})"/><path d="${d}" fill="url(#shd)"/></g>`).join('');
-  $('body').innerHTML=BDEFS+['front','back'].map(v=>{const x=half(v);return `<figure><svg viewBox="28 0 144 410"><ellipse class="sil" cx="100" cy="26" rx="15" ry="19"/><path class="sil" d="${HALF}"/><path class="sil" d="${HALF}" transform="translate(200 0) scale(-1 1)"/>${x}<g transform="translate(200 0) scale(-1 1)">${x}</g></svg><figcaption>${v==='front'?'Front':'Back'}</figcaption></figure>`}).join('');
+  bodyData=M;const UNT='#c0675b',WK=[UNT,'color-mix(in srgb,var(--a1) 35%,var(--track))','color-mix(in srgb,var(--a1) 70%,var(--track))','var(--a1)'];
+  const lv=s=>s<0?-1:s>=1-1e-9?5:Math.min(4,Math.floor(Math.floor(s*(NA-1)+1e-9)/4));
+  const col=k=>{const m=M[k];if(bodyMode==='wk'){const v=m.sets;return WK[v<=0?0:v<4?1:v<10?2:3]}return m.s===-1?UNT:LVC[Math.max(0,lv(m.s))]};
+  const half=v=>ART[v].map(([k,a,d])=>{if(k==='fing')return `<path class="fg" d="${d}"/>`;if(k in NEU&&k!=='')return `<path class="nm${k==='skin'||k==='ten'?' sk':''}" d="${d}" fill="${NEU[k]}"/>`;
+    const c=k?col(k):NEU[''],fb=`<path d="${d}" fill="url(#fib${a<0?'m'+(-a):a})"/><path d="${d}" fill="url(#shd)"/>`;return k?`<g class="m${bodySel===k?' sel':''}" data-mu="${k}"><path d="${d}" fill="${c}"/>${fb}</g>`:`<g class="nm"><path d="${d}" fill="${c}"/>${fb}</g>`}).join('');
+  $('body').innerHTML=BDEFS+['front','back'].map(v=>{const x=half(v);return `<figure><svg viewBox="26 2 148 410"><path class="sil" d="${HALF}"/><path class="sil" d="${HALF}" transform="translate(200 0) scale(-1 1)"/>${x}<g transform="translate(200 0) scale(-1 1)">${x}</g></svg><figcaption>${v==='front'?'Front':'Back'}</figcaption></figure>`}).join('');
   $('bodyLg').innerHTML=bodyMode==='wk'?['None','1–3 sets','4–9 sets','10+ sets'].map((t,i)=>`<span><i style="background:${WK[i]}"></i>${t}</span>`).join('')
-    :`<span><i style="background:var(--track)"></i>Not trained</span>`+LVN.map((t,i)=>`<span><i style="background:${LVC[i]}"></i>${t}</span>`).join('');
+    :`<span><i style="background:#c0675b"></i>Not trained</span>`+LVN.map((t,i)=>`<span><i style="background:${LVC[i]}"></i>${t}</span>`).join('');
   const untrained=Object.keys(MUS).filter(k=>bodyMode==='wk'?M[k].sets<=0:M[k].s===-1).map(k=>MUS[k]);
   if(bodySel){const m=M[bodySel],l=lv(m.s);$('bodyNote').innerHTML=`<b>${MUS[bodySel]}</b>: ${bodyMode==='wk'?fmt(Math.round(m.sets*10)/10)+' sets this week':l<0?'not trained yet':LVN[l]+(m.real?', real level '+m.real:'')+(m.by?' (from '+esc(m.by)+')':'')}${m.ex.length?' · trained by '+[...new Set(m.ex)].map(esc).join(', '):''}`}
   else $('bodyNote').textContent=(bodyMode==='wk'?'Not hit this week: ':'Not trained yet: ')+(untrained.length?untrained.join(', '):'none, everything covered')+'. Tap a muscle for details.'}

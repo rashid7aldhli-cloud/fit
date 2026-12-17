@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="11">
-<script>(function(){var V='11';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{var k='fit-upd-'+m[1],n=+(sessionStorage.getItem(k)||0);if(n>=3)return;sessionStorage.setItem(k,n+1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
+<meta name="app-version" content="12">
+<script>(function(){var V='12';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{var k='fit-upd-'+m[1],n=+(sessionStorage.getItem(k)||0);if(n>=3)return;sessionStorage.setItem(k,n+1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script src="../theme.js?v=11"></script>
+<script src="../theme.js?v=12"></script>
 <title>Lift Log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -130,6 +130,7 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
 .body svg{width:100%;max-width:230px;height:auto}.body .out path{fill:#7a5149;stroke:#7a5149;stroke-width:26;stroke-linejoin:round}.body .skin path{fill:#f3e6da;stroke:#f3e6da;stroke-width:20;stroke-linejoin:round}.body .fg{stroke:#efc6a6;stroke-width:3;stroke-linecap:round;fill:none}.body .sk{stroke:#b98a7a;stroke-width:.4}.body svg{filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}.body .nm{pointer-events:none}.body .m{cursor:pointer}.body .m path:nth-child(3n+1),.body g.nm path:nth-child(3n+1),.body path.nm{stroke:#5b2c26;stroke-opacity:.6;stroke-width:1.6}.body .m.sel path:nth-child(3n+1){stroke:var(--ink);stroke-opacity:1;stroke-width:5}
 .blg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute);margin-top:8px}.blg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px}
 .works{display:block;margin-top:3px;font-size:12px;color:var(--mute)}.works b{color:var(--a1);font-weight:600}
+.hd{position:relative;display:inline-block;text-decoration:underline dotted;cursor:pointer}.hd input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0}
 .ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ladder div{text-align:center;padding:8px 2px;border-radius:12px;background:var(--track);font-size:12px;color:var(--mute)}.ladder div b{display:block;font-size:26px;line-height:1.2;filter:grayscale(1);opacity:.35}.ladder div.got{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 22%,var(--card)),color-mix(in srgb,var(--a2) 22%,var(--card)));color:var(--ink);font-weight:600}.ladder div.got b{filter:none;opacity:1}.ladder h4{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--mute);font-weight:600}
 .pwt{position:absolute;top:-14px;transform:translateX(-50%);font-size:15px}
 .big4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.big4 div{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--sh)}
@@ -171,7 +172,7 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
   <h2>Exercise progress</h2>
   <div class="card"><label for="pEx" style="margin-top:0">Exercise</label><select id="pEx"></select><div class="fig" id="fig"><svg id="chart"></svg></div><p class="note" id="pNote"></p></div>
   </div>
-  <p class="foot"><span id="sync">Saved on this phone.</span> · Version 11</p>
+  <p class="foot"><span id="sync">Saved on this phone.</span> · Version 12</p>
  </div>
 
  <div id="wo">
@@ -220,6 +221,8 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(+n||0).toLocaleString();
+/* a training day runs 4 AM to 4 AM, so a late-night session counts for the day it started */
+const tday=()=>dkey(Date.now()-4*36e5);
 const dkey=d=>{const z=new Date(d);return z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0')+'-'+String(z.getDate()).padStart(2,'0')};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const e1=(w,r)=>w>0&&r>0?w*(1+Math.min(r,12)/30):0;
@@ -241,7 +244,8 @@ const PRESETS=[{n:'Push · Pull · Legs · Upper · Lower',tpl:PPL,rot:['p1','p2
 const DEF={v:1,u:0,planV:PLAN_V,bw:91,rest:90,inc:2.5,best:0,sess:[],restDays:[],active:null,tpl:PPL(),rot:['p1','p2','p3','rest','p5','p6','rest'],pos:0};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const j=JSON.parse(localStorage.getItem('liftlog')||'null');if(j&&j.tpl){S=Object.assign(S,j);S.planV=j.planV||1}}catch(e){}
-function migrate(){if((S.planV||1)<PLAN_V){S.tpl=PPL();S.rot=['p1','p2','p3','rest','p5','p6','rest'];S.pos=0;S.planV=PLAN_V;return true}return false}
+function migrate(){let ch=false;if(!S.nightFix){S.sess.forEach(s=>{const st=new Date(s.start);if(st.getHours()<4&&s.d===dkey(st))s.d=dkey(s.start-4*36e5)});S.nightFix=1;ch=true}
+  if((S.planV||1)<PLAN_V){S.tpl=PPL();S.rot=['p1','p2','p3','rest','p5','p6','rest'];S.pos=0;S.planV=PLAN_V;return true}return ch}
 if(migrate())try{localStorage.setItem('liftlog',JSON.stringify(S))}catch(e){}
 
 /* storage: phone first, account copy when available */
@@ -263,7 +267,7 @@ function bestE1(exName,before){let b=0;for(const s of S.sess){if(before&&s.end>=
 
 /* streak: every day has a workout or a logged rest day */
 const doneDays=()=>{const m={};S.sess.forEach(s=>m[s.d]='w');S.restDays.forEach(d=>{if(!m[d])m[d]='r'});return m};
-function streak(){const m=doneDays(),today=dkey(Date.now());let n=0;for(let i=m[today]?0:1;i<1000;i++){if(m[dkey(Date.now()-i*864e5)])n++;else break}if(n>(S.best||0))S.best=n;return{n,today:!!m[today]}}
+function streak(){const m=doneDays(),today=tday();let n=0;for(let i=m[today]?0:1;i<1000;i++){if(m[dkey(Date.now()-i*864e5)])n++;else break}if(n>(S.best||0))S.best=n;return{n,today:!!m[today]}}
 
 /* --- animal strength: best set's estimated 1-rep max vs body weight, scaled per exercise --- */
 const AN=[['Chicken','🐔'],['Duck','🦆'],['Rabbit','🐇'],['Cat','🐈'],['Monkey','🐒'],['Fox','🦊'],['Goat','🐐'],['Wolf','🐺'],['Deer','🦌'],['Kangaroo','🦘'],['Panther','🐆'],['Horse','🐎'],['Lion','🦁'],['Tiger','🐅'],['Bear','🐻'],['Bison','🦬'],['Rhino','🦏'],['Elephant','🐘'],['Mammoth','🦣'],['Gorilla','🦍']],NA=AN.length;
@@ -325,7 +329,7 @@ function render(){
   if(S.active){renderWo();return}
   $('finBtn').hidden=true;
   $('vTrain').hidden=view!=='train';$('vProg').hidden=view!=='prog';$('tTrain').setAttribute('aria-pressed',view==='train');$('tProg').setAttribute('aria-pressed',view==='prog');renderProg();
-  const today=dkey(Date.now()),m=doneDays();
+  const today=tday(),m=doneDays();
   const sug=S.rot[S.pos%S.rot.length];if(!tab)tab=sug;
   $('hSub').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+(m[today]?' · done for today':'');
   const isRest=tab==='rest',t=tplOf(tab);
@@ -342,8 +346,9 @@ function render(){
   const trainDays=S.rot.filter(x=>x!=='rest').length;
   const vol=S.sess.reduce((a,s)=>a+(s.vol||0),0),prs=S.sess.reduce((a,s)=>a+(s.prs||0),0);
   $('stats').innerHTML=`<div><span class="num">${wk}/${trainDays}</span><small>sessions this week</small></div><div><span class="num">${vol>=1000?(vol/1000).toFixed(1)+' t':fmt(vol)+' kg'}</span><small>lifted in total</small></div><div><span class="num">${prs}</span><small>personal records</small></div>`;
-  $('hist').innerHTML=S.sess.length?S.sess.slice(-20).reverse().map(s=>{const sets=s.ex.reduce((a,e)=>a+e.sets.filter(z=>z.done).length,0);
-    return `<li style="--col:${colOf(s.t)}"><span class="sw"></span><div><b>${esc(s.n)}</b><small>${new Date(s.d+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})} · ${sets} sets · ${Math.max(1,Math.round((s.end-s.start)/6e4))} min</small></div><div style="text-align:right"><span class="num" style="font-size:20px">${fmt(s.vol)} kg</span>${s.prs?`<div class="pr">${s.prs} PR${s.prs>1?'s':''}</div>`:''}</div></li>`}).join('')
+  $('hist').onchange=e=>{const i=e.target.dataset.sd;if(i==null||!e.target.value)return;const s=S.sess[+i];s.d=e.target.value;S.sess.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.start-b.start);save();render();toast('Moved '+s.n+' to '+new Date(s.d+'T12:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'}))};
+  $('hist').innerHTML=S.sess.length?S.sess.map((s,ix)=>[s,ix]).slice(-20).reverse().map(([s,ix])=>{const sets=s.ex.reduce((a,e)=>a+e.sets.filter(z=>z.done).length,0);
+    return `<li style="--col:${colOf(s.t)}"><span class="sw"></span><div><b>${esc(s.n)}</b><small><label class="hd">📅 ${new Date(s.d+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}<input type="date" data-sd="${ix}" value="${s.d}" aria-label="Change workout date"></label> · ${sets} sets · ${Math.max(1,Math.round((s.end-s.start)/6e4))} min</small></div><div style="text-align:right"><span class="num" style="font-size:20px">${fmt(s.vol)} kg</span>${s.prs?`<div class="pr">${s.prs} PR${s.prs>1?'s':''}</div>`:''}</div></li>`}).join('')
     :`<li class="empty" style="display:block">No workouts yet. Your first one shows up here.</li>`;
   const names=[...new Set(S.sess.flatMap(s=>s.ex.filter(e=>e.sets.some(z=>z.done)).map(e=>e.n)))];
   const cur=$('pEx').value;$('pEx').innerHTML=names.length?names.map(n=>`<option>${esc(n)}</option>`).join(''):'<option>Log a workout first</option>';
@@ -362,7 +367,7 @@ const ro=new ResizeObserver(()=>drawChart());ro.observe($('fig'));
 $('pEx').onchange=drawChart;
 
 $('next').onclick=e=>{const c=e.target.closest('[data-tab]');if(c){tab=c.dataset.tab;render();return}
-  if(e.target.closest('#goBtn')){const today=dkey(Date.now());
+  if(e.target.closest('#goBtn')){const today=tday();
     if(tab==='rest'){if(!S.restDays.includes(today))S.restDays.push(today);if(S.rot[S.pos%S.rot.length]==='rest')S.pos++;tab=null;save();render();const st=streak();celebrate(st.n+' day streak','Rest logged. Grow, recover, come back stronger.');return}
     const t=tplOf(tab);S.active={id:uid(),t:t.id,n:t.n,d:today,start:Date.now(),ex:t.ex.map(x=>mkEx(x))};save();render();scrollTo(0,0)}};
 function mkEx(x){const last=lastSets(x.n)||[];return{n:x.n,r:x.r,note:x.note||'',sets:Array.from({length:Math.max(x.s,1)},(_,i)=>{const l=last[i]||last.at(-1);return{w:l?l.w:(x.w||''),r:l?l.r:(parseInt(x.r)||''),done:false}})}}

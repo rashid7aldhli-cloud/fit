@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="15">
-<script>(function(){var V='15';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{var k='fit-upd-'+m[1],n=+(sessionStorage.getItem(k)||0);if(n>=3)return;sessionStorage.setItem(k,n+1)}catch(e){}var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
+<meta name="app-version" content="16">
+<script>(function(){var V='16';function chk(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==V){try{var k='fit-upd-'+m[1],n=+(sessionStorage.getItem(k)||0);if(n>=3)return;sessionStorage.setItem(k,n+1)}catch(e){}var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<script src="../theme.js?v=15"></script>
+<script src="../theme.js?v=16"></script>
 <title>Plate Log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -164,7 +164,7 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
 
   <h2>Last 14 days</h2>
   <div class="hist" id="hist"></div>
-  <p class="foot"><span id="sync">Saved on this phone.</span> · Version 15</p>
+  <p class="foot"><span id="sync">Saved on this phone.</span> · Version 16</p>
 </div>
 
 <div class="actions">
@@ -239,7 +239,7 @@ h1{background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--a1) 70%,v
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="cheer" id="cheer" role="status"><span class="num" id="chT"></span><span id="chS"></span></div>
 
-<script src="vendor/barcode-detector.js?v=15"></script>
+<script src="vendor/barcode-detector.js?v=16"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -482,7 +482,7 @@ $('wList').onclick=e=>{const b=e.target.closest('[data-wd]');if(!b)return;S.w=(S
 /* typical potassium, mg per 100 g as eaten (USDA FoodData Central averages) — used when a label doesn't give it */
 const POT=[[/protein powder|whey|isolate/,500],[/shake/,170],[/egg white/,163],[/egg/,138],[/greek|skyr/,141],[/yog|yoghurt|laban|labneh/,155],[/milk/,150],[/cheese/,100],
  [/chicken|turkey/,256],[/beef|steak|burger|mince/,318],[/lamb|mutton/,300],[/salmon/,363],[/tuna/,237],[/shrimp|prawn/,259],[/fish|hammour|cod|tilapia/,350],
- [/brown rice/,43],[/rice/,35],[/pasta|spaghetti|noodle/,44],[/oat/,362],[/bread|toast|pita|khubz|bun|wrap|tortilla/,115],[/sweet potato/,337],[/potato|fries/,425],
+ [/brown rice/,43],[/rice/,35],[/pasta|spaghetti|noodle/,44],[/oat/,362],[/bread|toast|pita|khubz|bun|wrap|tortilla/,115],[/sweet potato/,337],[/hash ?brown/,400],[/potato|fries/,425],
  [/banana/,358],[/date/,696],[/apple/,107],[/orange juice/,200],[/orange/,181],[/avocado/,485],[/berr/,77],[/grape/,191],[/watermelon/,112],[/mango/,168],
  [/spinach/,558],[/broccoli/,316],[/tomato/,237],[/cucumber/,147],[/salad|lettuce/,194],[/hummus/,228],[/lentil|dal/,369],[/bean|chickpea/,405],
  [/peanut butter/,649],[/almond/,733],[/nut/,630],[/chocolate/,559],[/honey/,52],[/coffee/,49],[/cola|coke|pepsi|soda|sprite/,2],[/juice/,200],[/water/,0]];
